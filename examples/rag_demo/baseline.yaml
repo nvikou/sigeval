@@ -1,0 +1,50 @@
+# Baseline configuration of the demo RAG system.
+name: baseline
+dataset: dataset.jsonl            # paths are resolved relative to this file
+
+target:
+  kind: python
+  callable: toy_rag.py:answer
+  watch: [corpus.jsonl]          # part of the cache key
+  params:
+    top_k: 3
+    k1: 1.5
+    b: 0.75
+    stem: true
+    n_sentences: 1
+    simulated_latency_ms: 40
+
+metrics:
+  - token_f1
+  - rouge_l
+  - groundedness
+  - citation_recall
+  - {name: recall_at_k, k: 3}
+  - mrr
+  - {name: ndcg_at_k, k: 3}
+  - latency_ms
+  # Requires OPENAI_API_KEY (or any OpenAI-compatible endpoint, e.g. a LiteLLM proxy):
+  # - {name: llm_judge, rubric: correctness, model: gpt-4o-mini}
+  # - {name: llm_judge, rubric: faithfulness, model: gpt-4o-mini, base_url: "${LLM_BASE_URL:-https://api.openai.com/v1}"}
+
+run:
+  concurrency: 8
+  timeout_s: 30
+  max_retries: 2
+  seed: 7
+
+cache: .sigeval/cache.sqlite
+
+gate:
+  alpha: 0.05
+  default_max_regression: 0.02     # tolerated drop, in metric units
+  max_error_rate: 0.02
+  strict: false
+  metrics:
+    token_f1:        {min: 0.40}
+    rouge_l:         {}
+    groundedness:    {min: 0.90}
+    citation_recall: {max_regression: 0.05}
+    recall_at_k@3:   {min: 0.80}
+    mrr:             {}
+    latency_ms:      {max: 250, max_regression: 15}

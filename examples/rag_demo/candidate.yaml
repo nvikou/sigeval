@@ -1,0 +1,37 @@
+# A pull request with three "harmless" changes:
+#   * top_k 3 -> 2 to cut prompt size,
+#   * stemming removed because it "looked unnecessary",
+#   * two sentences per answer "to give users more context".
+# sigeval should tell which of these effects are real and which are noise.
+name: candidate
+dataset: dataset.jsonl
+
+target:
+  kind: python
+  callable: toy_rag.py:answer
+  watch: [corpus.jsonl]          # part of the cache key
+  params:
+    top_k: 2
+    k1: 1.5
+    b: 0.75
+    stem: false
+    n_sentences: 2
+    simulated_latency_ms: 40
+
+metrics:
+  - token_f1
+  - rouge_l
+  - groundedness
+  - citation_recall
+  - {name: recall_at_k, k: 3}
+  - mrr
+  - {name: ndcg_at_k, k: 3}
+  - latency_ms
+
+run:
+  concurrency: 8
+  timeout_s: 30
+  max_retries: 2
+  seed: 7
+
+cache: .sigeval/cache.sqlite

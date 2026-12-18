@@ -1,0 +1,3286 @@
+{
+  "metadata": {
+    "run_id": "1b37beb9289e",
+    "name": "baseline",
+    "created_at": "2026-12-18T09:26:18.047232Z",
+    "sigeval_version": "0.1.0",
+    "dataset_path": "examples/rag_demo/dataset.jsonl",
+    "dataset_hash": "a2e517c58b4f94d2",
+    "target": {
+      "kind": "python",
+      "callable": "examples/rag_demo/toy_rag.py:answer",
+      "params": {
+        "top_k": 3,
+        "k1": 1.5,
+        "b": 0.75,
+        "stem": true,
+        "n_sentences": 1,
+        "simulated_latency_ms": 40
+      },
+      "code_hash": "364e36bc1b79d336"
+    },
+    "target_fingerprint": "557d0c6fbe3b78ea",
+    "metrics": [
+      "token_f1",
+      "rouge_l",
+      "groundedness",
+      "citation_recall",
+      "recall_at_k@3",
+      "mrr",
+      "ndcg_at_k@3",
+      "latency_ms"
+    ],
+    "metric_info": {
+      "token_f1": {
+        "name": "token_f1",
+        "higher_is_better": true,
+        "bounded": true
+      },
+      "rouge_l": {
+        "name": "rouge_l",
+        "higher_is_better": true,
+        "bounded": true
+      },
+      "groundedness": {
+        "name": "groundedness",
+        "higher_is_better": true,
+        "bounded": true
+      },
+      "citation_recall": {
+        "name": "citation_recall",
+        "higher_is_better": true,
+        "bounded": true
+      },
+      "recall_at_k@3": {
+        "name": "recall_at_k",
+        "higher_is_better": true,
+        "bounded": true
+      },
+      "mrr": {
+        "name": "mrr",
+        "higher_is_better": true,
+        "bounded": true
+      },
+      "ndcg_at_k@3": {
+        "name": "ndcg_at_k",
+        "higher_is_better": true,
+        "bounded": true
+      },
+      "latency_ms": {
+        "name": "latency_ms",
+        "higher_is_better": false,
+        "bounded": false
+      }
+    },
+    "git_sha": null,
+    "seed": 7
+  },
+  "results": [
+    {
+      "case_id": "q01",
+      "question": "Which statistician created the bootstrap resampling idea, and when?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. [bootstrap]",
+        "retrieved": [
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          },
+          {
+            "id": "jackknife",
+            "text": "The jackknife is an older resampling method that recomputes a statistic while leaving out one observation at a time. It provides estimates of bias and standard error. The jackknife is used inside the BCa bootstrap interval to estimate the acceleration constant. It can fail for non-smooth statistics such as the median.",
+            "title": "The jackknife"
+          },
+          {
+            "id": "confidence-intervals",
+            "text": "A 95 percent confidence interval is produced by a procedure that covers the true parameter in 95 percent of repeated samples. Wald intervals use the estimate plus or minus a normal quantile times the standard error. Intervals for proportions near zero or one are better computed with the Wilson method or with resampling. A narrow interval reflects precise estimation, not necessarily a large effect.",
+            "title": "Confidence intervals"
+          }
+        ],
+        "citations": [
+          "bootstrap"
+        ],
+        "latency_ms": 48.597111999995946,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7499999999999999,
+          "detail": {
+            "precision": 0.6,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.5,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 48.597111999995946,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q02",
+      "question": "How are bootstrap samples drawn from observed data?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. [bootstrap]",
+        "retrieved": [
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          },
+          {
+            "id": "mle",
+            "text": "Maximum likelihood estimation chooses the parameters that maximise the probability of the observed data. Under regularity conditions the estimator is consistent and asymptotically normal. Its asymptotic variance is the inverse of the Fisher information. In practice the observed information, the negative Hessian of the log-likelihood at the estimate, is used to compute standard errors. Quasi-Newton optimisers such as BFGS are common for numerical maximisation.",
+            "title": "Maximum likelihood estimation"
+          },
+          {
+            "id": "permutation",
+            "text": "A permutation test computes a p-value by comparing the observed statistic with its distribution under random relabelling of the data. For paired data, the sign-flip test randomly flips the sign of each paired difference. The test is exact when the null distribution is symmetric, and it requires no normality assumption. When all sign patterns cannot be enumerated, a Monte Carlo sample of permutations is used and one is added to the numerator and denominator.",
+            "title": "Permutation tests"
+          }
+        ],
+        "citations": [
+          "bootstrap"
+        ],
+        "latency_ms": 52.854727999999795,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.5517241379310344,
+          "detail": {
+            "precision": 0.5333333333333333,
+            "recall": 0.5714285714285714
+          }
+        },
+        "rouge_l": {
+          "value": 0.5517241379310344,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 52.854727999999795,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q03",
+      "question": "What corrections make BCa intervals more accurate than percentile ones?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate. [bootstrap]",
+        "retrieved": [
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          },
+          {
+            "id": "multiple-testing",
+            "text": "Testing several hypotheses at once inflates the probability of at least one false positive, called the family-wise error rate. The Bonferroni correction multiplies each p-value by the number of tests. The Holm procedure is a step-down method that sorts p-values and applies progressively smaller multipliers. Holm controls the family-wise error rate and is uniformly more powerful than Bonferroni. The Benjamini-Hochberg procedure instead controls the false discovery rate.",
+            "title": "Multiple testing"
+          },
+          {
+            "id": "jackknife",
+            "text": "The jackknife is an older resampling method that recomputes a statistic while leaving out one observation at a time. It provides estimates of bias and standard error. The jackknife is used inside the BCa bootstrap interval to estimate the acceleration constant. It can fail for non-smooth statistics such as the median.",
+            "title": "The jackknife"
+          }
+        ],
+        "citations": [
+          "bootstrap"
+        ],
+        "latency_ms": 48.4533190000036,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7272727272727274,
+          "detail": {
+            "precision": 0.6153846153846154,
+            "recall": 0.8888888888888888
+          }
+        },
+        "rouge_l": {
+          "value": 0.7272727272727274,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 48.4533190000036,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q04",
+      "question": "With paired observations, what gets randomly flipped in a sign-flip test?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "For paired data, the sign-flip test randomly flips the sign of each paired difference. [permutation]",
+        "retrieved": [
+          {
+            "id": "permutation",
+            "text": "A permutation test computes a p-value by comparing the observed statistic with its distribution under random relabelling of the data. For paired data, the sign-flip test randomly flips the sign of each paired difference. The test is exact when the null distribution is symmetric, and it requires no normality assumption. When all sign patterns cannot be enumerated, a Monte Carlo sample of permutations is used and one is added to the numerator and denominator.",
+            "title": "Permutation tests"
+          },
+          {
+            "id": "hypothesis-testing",
+            "text": "A hypothesis test compares a null hypothesis with an alternative using a test statistic. The p-value is the probability, under the null hypothesis, of a statistic at least as extreme as the one observed. Rejecting a true null hypothesis is a type I error, and failing to reject a false one is a type II error. A paired t-test assumes that the paired differences are approximately normal.",
+            "title": "Hypothesis testing"
+          },
+          {
+            "id": "multiple-testing",
+            "text": "Testing several hypotheses at once inflates the probability of at least one false positive, called the family-wise error rate. The Bonferroni correction multiplies each p-value by the number of tests. The Holm procedure is a step-down method that sorts p-values and applies progressively smaller multipliers. Holm controls the family-wise error rate and is uniformly more powerful than Bonferroni. The Benjamini-Hochberg procedure instead controls the false discovery rate.",
+            "title": "Multiple testing"
+          }
+        ],
+        "citations": [
+          "permutation"
+        ],
+        "latency_ms": 42.0184259999985,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.6,
+          "detail": {
+            "precision": 0.5,
+            "recall": 0.75
+          }
+        },
+        "rouge_l": {
+          "value": 0.5,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 42.0184259999985,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q05",
+      "question": "Under which condition are permutation tests exact?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "A permutation test computes a p-value by comparing the observed statistic with its distribution under random relabelling of the data. [permutation]",
+        "retrieved": [
+          {
+            "id": "permutation",
+            "text": "A permutation test computes a p-value by comparing the observed statistic with its distribution under random relabelling of the data. For paired data, the sign-flip test randomly flips the sign of each paired difference. The test is exact when the null distribution is symmetric, and it requires no normality assumption. When all sign patterns cannot be enumerated, a Monte Carlo sample of permutations is used and one is added to the numerator and denominator.",
+            "title": "Permutation tests"
+          },
+          {
+            "id": "hypothesis-testing",
+            "text": "A hypothesis test compares a null hypothesis with an alternative using a test statistic. The p-value is the probability, under the null hypothesis, of a statistic at least as extreme as the one observed. Rejecting a true null hypothesis is a type I error, and failing to reject a false one is a type II error. A paired t-test assumes that the paired differences are approximately normal.",
+            "title": "Hypothesis testing"
+          },
+          {
+            "id": "mle",
+            "text": "Maximum likelihood estimation chooses the parameters that maximise the probability of the observed data. Under regularity conditions the estimator is consistent and asymptotically normal. Its asymptotic variance is the inverse of the Fisher information. In practice the observed information, the negative Hessian of the log-likelihood at the estimate, is used to compute standard errors. Quasi-Newton optimisers such as BFGS are common for numerical maximisation.",
+            "title": "Maximum likelihood estimation"
+          }
+        ],
+        "citations": [
+          "permutation"
+        ],
+        "latency_ms": 31.957743000006644,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.07692307692307693,
+          "detail": {
+            "precision": 0.0625,
+            "recall": 0.1
+          }
+        },
+        "rouge_l": {
+          "value": 0.07692307692307693,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 31.957743000006644,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q06",
+      "question": "What is done when sign patterns are too many to enumerate?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "When all sign patterns cannot be enumerated, a Monte Carlo sample of permutations is used and one is added to the numerator and denominator. [permutation]",
+        "retrieved": [
+          {
+            "id": "permutation",
+            "text": "A permutation test computes a p-value by comparing the observed statistic with its distribution under random relabelling of the data. For paired data, the sign-flip test randomly flips the sign of each paired difference. The test is exact when the null distribution is symmetric, and it requires no normality assumption. When all sign patterns cannot be enumerated, a Monte Carlo sample of permutations is used and one is added to the numerator and denominator.",
+            "title": "Permutation tests"
+          },
+          {
+            "id": "gradient-descent",
+            "text": "Gradient descent updates parameters in the direction opposite to the gradient of the loss. Stochastic gradient descent estimates the gradient from mini-batches of training examples. Adam adapts the learning rate of each parameter using running averages of the gradients and of their squares. A learning rate that is too high makes training diverge.",
+            "title": "Gradient descent"
+          },
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          }
+        ],
+        "citations": [
+          "permutation"
+        ],
+        "latency_ms": 33.99538200000052,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.8108108108108109,
+          "detail": {
+            "precision": 0.6818181818181818,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.8108108108108109,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 33.99538200000052,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q07",
+      "question": "Define the family-wise error rate.",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "Testing several hypotheses at once inflates the probability of at least one false positive, called the family-wise error rate. [multiple-testing]",
+        "retrieved": [
+          {
+            "id": "multiple-testing",
+            "text": "Testing several hypotheses at once inflates the probability of at least one false positive, called the family-wise error rate. The Bonferroni correction multiplies each p-value by the number of tests. The Holm procedure is a step-down method that sorts p-values and applies progressively smaller multipliers. Holm controls the family-wise error rate and is uniformly more powerful than Bonferroni. The Benjamini-Hochberg procedure instead controls the false discovery rate.",
+            "title": "Multiple testing"
+          },
+          {
+            "id": "gradient-descent",
+            "text": "Gradient descent updates parameters in the direction opposite to the gradient of the loss. Stochastic gradient descent estimates the gradient from mini-batches of training examples. Adam adapts the learning rate of each parameter using running averages of the gradients and of their squares. A learning rate that is too high makes training diverge.",
+            "title": "Gradient descent"
+          },
+          {
+            "id": "bleu-rouge",
+            "text": "BLEU measures n-gram precision of a candidate text against references and applies a brevity penalty. It was designed for machine translation. ROUGE is a family of recall-oriented metrics designed for summarisation. ROUGE-L is based on the longest common subsequence between the candidate and the reference. Lexical overlap metrics correlate poorly with human judgement when valid answers are paraphrased.",
+            "title": "BLEU and ROUGE"
+          }
+        ],
+        "citations": [
+          "multiple-testing"
+        ],
+        "latency_ms": 49.771843000002036,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7142857142857143,
+          "detail": {
+            "precision": 0.5882352941176471,
+            "recall": 0.9090909090909091
+          }
+        },
+        "rouge_l": {
+          "value": 0.5,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 49.771843000002036,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q08",
+      "question": "Is Holm's step-down method more powerful than Bonferroni's correction?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "Holm controls the family-wise error rate and is uniformly more powerful than Bonferroni. [multiple-testing]",
+        "retrieved": [
+          {
+            "id": "multiple-testing",
+            "text": "Testing several hypotheses at once inflates the probability of at least one false positive, called the family-wise error rate. The Bonferroni correction multiplies each p-value by the number of tests. The Holm procedure is a step-down method that sorts p-values and applies progressively smaller multipliers. Holm controls the family-wise error rate and is uniformly more powerful than Bonferroni. The Benjamini-Hochberg procedure instead controls the false discovery rate.",
+            "title": "Multiple testing"
+          },
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          },
+          {
+            "id": "causal",
+            "text": "Causal inference estimates the effect of an intervention rather than an association. In a randomised controlled trial, random assignment makes treatment independent of confounders. With observational data, methods such as propensity score matching, instrumental variables and difference-in-differences rely on explicit identification assumptions. A confounder is a variable that influences both the treatment and the outcome.",
+            "title": "Causal inference"
+          }
+        ],
+        "citations": [
+          "multiple-testing"
+        ],
+        "latency_ms": 25.05394000000649,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.9600000000000001,
+          "detail": {
+            "precision": 1.0,
+            "recall": 0.9230769230769231
+          }
+        },
+        "rouge_l": {
+          "value": 0.9600000000000001,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 25.05394000000649,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q09",
+      "question": "Which rate is controlled by Benjamini-Hochberg?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "The Benjamini-Hochberg procedure instead controls the false discovery rate. [multiple-testing]",
+        "retrieved": [
+          {
+            "id": "multiple-testing",
+            "text": "Testing several hypotheses at once inflates the probability of at least one false positive, called the family-wise error rate. The Bonferroni correction multiplies each p-value by the number of tests. The Holm procedure is a step-down method that sorts p-values and applies progressively smaller multipliers. Holm controls the family-wise error rate and is uniformly more powerful than Bonferroni. The Benjamini-Hochberg procedure instead controls the false discovery rate.",
+            "title": "Multiple testing"
+          },
+          {
+            "id": "gradient-descent",
+            "text": "Gradient descent updates parameters in the direction opposite to the gradient of the loss. Stochastic gradient descent estimates the gradient from mini-batches of training examples. Adam adapts the learning rate of each parameter using running averages of the gradients and of their squares. A learning rate that is too high makes training diverge.",
+            "title": "Gradient descent"
+          },
+          {
+            "id": "causal",
+            "text": "Causal inference estimates the effect of an intervention rather than an association. In a randomised controlled trial, random assignment makes treatment independent of confounders. With observational data, methods such as propensity score matching, instrumental variables and difference-in-differences rely on explicit identification assumptions. A confounder is a variable that influences both the treatment and the outcome.",
+            "title": "Causal inference"
+          }
+        ],
+        "citations": [
+          "multiple-testing"
+        ],
+        "latency_ms": 54.19839900000056,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.6,
+          "detail": {
+            "precision": 0.42857142857142855,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.6,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 54.19839900000056,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q10",
+      "question": "What does the power of a statistical test measure?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "Statistical power is the probability that a test rejects the null hypothesis when a true effect exists. [power]",
+        "retrieved": [
+          {
+            "id": "power",
+            "text": "Statistical power is the probability that a test rejects the null hypothesis when a true effect exists. Power grows with the sample size and the effect size and falls when the variance increases. A common target is a power of 0.8 at a significance level of 0.05. The minimum detectable effect is the smallest true effect that a study can detect with the chosen power. A non-significant result from an underpowered study is weak evidence that there is no effect.",
+            "title": "Statistical power"
+          },
+          {
+            "id": "hypothesis-testing",
+            "text": "A hypothesis test compares a null hypothesis with an alternative using a test statistic. The p-value is the probability, under the null hypothesis, of a statistic at least as extreme as the one observed. Rejecting a true null hypothesis is a type I error, and failing to reject a false one is a type II error. A paired t-test assumes that the paired differences are approximately normal.",
+            "title": "Hypothesis testing"
+          },
+          {
+            "id": "permutation",
+            "text": "A permutation test computes a p-value by comparing the observed statistic with its distribution under random relabelling of the data. For paired data, the sign-flip test randomly flips the sign of each paired difference. The test is exact when the null distribution is symmetric, and it requires no normality assumption. When all sign patterns cannot be enumerated, a Monte Carlo sample of permutations is used and one is added to the numerator and denominator.",
+            "title": "Permutation tests"
+          }
+        ],
+        "citations": [
+          "power"
+        ],
+        "latency_ms": 50.93666700000199,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.8695652173913044,
+          "detail": {
+            "precision": 0.7692307692307693,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.8695652173913044,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 50.93666700000199,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q11",
+      "question": "What is meant by the smallest detectable effect of a study?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "The minimum detectable effect is the smallest true effect that a study can detect with the chosen power. [power]",
+        "retrieved": [
+          {
+            "id": "power",
+            "text": "Statistical power is the probability that a test rejects the null hypothesis when a true effect exists. Power grows with the sample size and the effect size and falls when the variance increases. A common target is a power of 0.8 at a significance level of 0.05. The minimum detectable effect is the smallest true effect that a study can detect with the chosen power. A non-significant result from an underpowered study is weak evidence that there is no effect.",
+            "title": "Statistical power"
+          },
+          {
+            "id": "censoring",
+            "text": "A variable is censored when values beyond a threshold are recorded at the threshold, such as zero hours worked. A sample is truncated when observations beyond the threshold are missing entirely. Survival analysis deals with right-censored durations, for example patients still alive at the end of a study. The Heckman selection model addresses a related problem of non-random sample selection.",
+            "title": "Censoring and truncation"
+          },
+          {
+            "id": "causal",
+            "text": "Causal inference estimates the effect of an intervention rather than an association. In a randomised controlled trial, random assignment makes treatment independent of confounders. With observational data, methods such as propensity score matching, instrumental variables and difference-in-differences rely on explicit identification assumptions. A confounder is a variable that influences both the treatment and the outcome.",
+            "title": "Causal inference"
+          }
+        ],
+        "citations": [
+          "power"
+        ],
+        "latency_ms": 52.524727999994525,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.782608695652174,
+          "detail": {
+            "precision": 0.6428571428571429,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.782608695652174,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 52.524727999994525,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q12",
+      "question": "How should we read non-significant results from studies with too few observations?",
+      "tags": [
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "A non-significant result from an underpowered study is weak evidence that there is no effect. [power]",
+        "retrieved": [
+          {
+            "id": "power",
+            "text": "Statistical power is the probability that a test rejects the null hypothesis when a true effect exists. Power grows with the sample size and the effect size and falls when the variance increases. A common target is a power of 0.8 at a significance level of 0.05. The minimum detectable effect is the smallest true effect that a study can detect with the chosen power. A non-significant result from an underpowered study is weak evidence that there is no effect.",
+            "title": "Statistical power"
+          },
+          {
+            "id": "jackknife",
+            "text": "The jackknife is an older resampling method that recomputes a statistic while leaving out one observation at a time. It provides estimates of bias and standard error. The jackknife is used inside the BCa bootstrap interval to estimate the acceleration constant. It can fail for non-smooth statistics such as the median.",
+            "title": "The jackknife"
+          },
+          {
+            "id": "censoring",
+            "text": "A variable is censored when values beyond a threshold are recorded at the threshold, such as zero hours worked. A sample is truncated when observations beyond the threshold are missing entirely. Survival analysis deals with right-censored durations, for example patients still alive at the end of a study. The Heckman selection model addresses a related problem of non-random sample selection.",
+            "title": "Censoring and truncation"
+          }
+        ],
+        "citations": [
+          "power"
+        ],
+        "latency_ms": 42.54956600000526,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7272727272727274,
+          "detail": {
+            "precision": 0.6153846153846154,
+            "recall": 0.8888888888888888
+          }
+        },
+        "rouge_l": {
+          "value": 0.7272727272727274,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 42.54956600000526,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q13",
+      "question": "Which economist proposed the Tobit model, and in what year?",
+      "tags": [
+        "econometrics"
+      ],
+      "prediction": {
+        "answer": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. [tobit]",
+        "retrieved": [
+          {
+            "id": "tobit",
+            "text": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. It assumes a latent variable that is linear in the regressors with a normally distributed error. The observed outcome equals the latent variable only above or below a censoring threshold. Ordinary least squares on censored data gives inconsistent estimates of the coefficients. The model is estimated by maximum likelihood.",
+            "title": "The Tobit model"
+          },
+          {
+            "id": "lora",
+            "text": "Low-Rank Adaptation, or LoRA, fine-tunes a large model by freezing its weights and learning small low-rank update matrices. The update to a weight matrix is the product of two matrices whose inner dimension is the rank r. The scaling factor alpha divided by r controls the magnitude of the update. QLoRA combines LoRA with a base model quantised to 4 bits, which allows fine-tuning large models on a single GPU. LoRA adapters are small files that can be merged into the base weights after training.",
+            "title": "LoRA fine-tuning"
+          },
+          {
+            "id": "quantization",
+            "text": "Quantisation stores neural network weights with fewer bits, for example 8-bit or 4-bit integers instead of 16-bit floats. It reduces memory use and can speed up inference on a GPU. The 4-bit NormalFloat format was designed for normally distributed weights. Quantisation can slightly reduce accuracy, which is why quantised models should be re-evaluated.",
+            "title": "Model quantisation"
+          }
+        ],
+        "citations": [
+          "tobit"
+        ],
+        "latency_ms": 36.98204500000202,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7826086956521738,
+          "detail": {
+            "precision": 0.6923076923076923,
+            "recall": 0.9
+          }
+        },
+        "rouge_l": {
+          "value": 0.6956521739130435,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 36.98204500000202,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q14",
+      "question": "What goes wrong when least squares is fitted to censored outcomes?",
+      "tags": [
+        "econometrics"
+      ],
+      "prediction": {
+        "answer": "Ordinary least squares on censored data gives inconsistent estimates of the coefficients. [tobit]",
+        "retrieved": [
+          {
+            "id": "tobit",
+            "text": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. It assumes a latent variable that is linear in the regressors with a normally distributed error. The observed outcome equals the latent variable only above or below a censoring threshold. Ordinary least squares on censored data gives inconsistent estimates of the coefficients. The model is estimated by maximum likelihood.",
+            "title": "The Tobit model"
+          },
+          {
+            "id": "censoring",
+            "text": "A variable is censored when values beyond a threshold are recorded at the threshold, such as zero hours worked. A sample is truncated when observations beyond the threshold are missing entirely. Survival analysis deals with right-censored durations, for example patients still alive at the end of a study. The Heckman selection model addresses a related problem of non-random sample selection.",
+            "title": "Censoring and truncation"
+          },
+          {
+            "id": "gradient-descent",
+            "text": "Gradient descent updates parameters in the direction opposite to the gradient of the loss. Stochastic gradient descent estimates the gradient from mini-batches of training examples. Adam adapts the learning rate of each parameter using running averages of the gradients and of their squares. A learning rate that is too high makes training diverge.",
+            "title": "Gradient descent"
+          }
+        ],
+        "citations": [
+          "tobit"
+        ],
+        "latency_ms": 37.59439600000292,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7999999999999999,
+          "detail": {
+            "precision": 0.7272727272727273,
+            "recall": 0.8888888888888888
+          }
+        },
+        "rouge_l": {
+          "value": 0.7999999999999999,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 37.59439600000292,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q15",
+      "question": "Which estimation method is used for Tobit models?",
+      "tags": [
+        "econometrics"
+      ],
+      "prediction": {
+        "answer": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. [tobit]",
+        "retrieved": [
+          {
+            "id": "tobit",
+            "text": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. It assumes a latent variable that is linear in the regressors with a normally distributed error. The observed outcome equals the latent variable only above or below a censoring threshold. Ordinary least squares on censored data gives inconsistent estimates of the coefficients. The model is estimated by maximum likelihood.",
+            "title": "The Tobit model"
+          },
+          {
+            "id": "mle",
+            "text": "Maximum likelihood estimation chooses the parameters that maximise the probability of the observed data. Under regularity conditions the estimator is consistent and asymptotically normal. Its asymptotic variance is the inverse of the Fisher information. In practice the observed information, the negative Hessian of the log-likelihood at the estimate, is used to compute standard errors. Quasi-Newton optimisers such as BFGS are common for numerical maximisation.",
+            "title": "Maximum likelihood estimation"
+          },
+          {
+            "id": "cross-validation",
+            "text": "Cross-validation estimates how well a model generalises to unseen data. In k-fold cross-validation the data are split into k folds and each fold is used once as the validation set. Five and ten folds are common choices. For time series, folds must respect temporal order to avoid leaking future information into training. Nested cross-validation separates hyperparameter tuning from performance estimation.",
+            "title": "Cross-validation"
+          }
+        ],
+        "citations": [
+          "tobit"
+        ],
+        "latency_ms": 27.240082000005827,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.125,
+          "detail": {
+            "precision": 0.07692307692307693,
+            "recall": 0.3333333333333333
+          }
+        },
+        "rouge_l": {
+          "value": 0.125,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 0.5,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 27.240082000005827,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q16",
+      "question": "What gives the asymptotic variance of maximum likelihood estimators?",
+      "tags": [
+        "econometrics",
+        "statistics"
+      ],
+      "prediction": {
+        "answer": "Its asymptotic variance is the inverse of the Fisher information. [mle]",
+        "retrieved": [
+          {
+            "id": "mle",
+            "text": "Maximum likelihood estimation chooses the parameters that maximise the probability of the observed data. Under regularity conditions the estimator is consistent and asymptotically normal. Its asymptotic variance is the inverse of the Fisher information. In practice the observed information, the negative Hessian of the log-likelihood at the estimate, is used to compute standard errors. Quasi-Newton optimisers such as BFGS are common for numerical maximisation.",
+            "title": "Maximum likelihood estimation"
+          },
+          {
+            "id": "tobit",
+            "text": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. It assumes a latent variable that is linear in the regressors with a normally distributed error. The observed outcome equals the latent variable only above or below a censoring threshold. Ordinary least squares on censored data gives inconsistent estimates of the coefficients. The model is estimated by maximum likelihood.",
+            "title": "The Tobit model"
+          },
+          {
+            "id": "power",
+            "text": "Statistical power is the probability that a test rejects the null hypothesis when a true effect exists. Power grows with the sample size and the effect size and falls when the variance increases. A common target is a power of 0.8 at a significance level of 0.05. The minimum detectable effect is the smallest true effect that a study can detect with the chosen power. A non-significant result from an underpowered study is weak evidence that there is no effect.",
+            "title": "Statistical power"
+          }
+        ],
+        "citations": [
+          "mle"
+        ],
+        "latency_ms": 53.45059100000071,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.6666666666666666,
+          "detail": {
+            "precision": 0.5,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 53.45059100000071,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q17",
+      "question": "How are standard errors computed after maximising a likelihood?",
+      "tags": [
+        "econometrics"
+      ],
+      "prediction": {
+        "answer": "In practice the observed information, the negative Hessian of the log-likelihood at the estimate, is used to compute standard errors. [mle]",
+        "retrieved": [
+          {
+            "id": "mle",
+            "text": "Maximum likelihood estimation chooses the parameters that maximise the probability of the observed data. Under regularity conditions the estimator is consistent and asymptotically normal. Its asymptotic variance is the inverse of the Fisher information. In practice the observed information, the negative Hessian of the log-likelihood at the estimate, is used to compute standard errors. Quasi-Newton optimisers such as BFGS are common for numerical maximisation.",
+            "title": "Maximum likelihood estimation"
+          },
+          {
+            "id": "confidence-intervals",
+            "text": "A 95 percent confidence interval is produced by a procedure that covers the true parameter in 95 percent of repeated samples. Wald intervals use the estimate plus or minus a normal quantile times the standard error. Intervals for proportions near zero or one are better computed with the Wilson method or with resampling. A narrow interval reflects precise estimation, not necessarily a large effect.",
+            "title": "Confidence intervals"
+          },
+          {
+            "id": "tobit",
+            "text": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. It assumes a latent variable that is linear in the regressors with a normally distributed error. The observed outcome equals the latent variable only above or below a censoring threshold. Ordinary least squares on censored data gives inconsistent estimates of the coefficients. The model is estimated by maximum likelihood.",
+            "title": "The Tobit model"
+          }
+        ],
+        "citations": [
+          "mle"
+        ],
+        "latency_ms": 29.51346400000432,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.8571428571428571,
+          "detail": {
+            "precision": 0.75,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.8571428571428571,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 29.51346400000432,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q18",
+      "question": "Which optimiser is typical for maximising likelihoods numerically?",
+      "tags": [
+        "econometrics"
+      ],
+      "prediction": {
+        "answer": "Quasi-Newton optimisers such as BFGS are common for numerical maximisation. [mle]",
+        "retrieved": [
+          {
+            "id": "mle",
+            "text": "Maximum likelihood estimation chooses the parameters that maximise the probability of the observed data. Under regularity conditions the estimator is consistent and asymptotically normal. Its asymptotic variance is the inverse of the Fisher information. In practice the observed information, the negative Hessian of the log-likelihood at the estimate, is used to compute standard errors. Quasi-Newton optimisers such as BFGS are common for numerical maximisation.",
+            "title": "Maximum likelihood estimation"
+          },
+          {
+            "id": "tobit",
+            "text": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. It assumes a latent variable that is linear in the regressors with a normally distributed error. The observed outcome equals the latent variable only above or below a censoring threshold. Ordinary least squares on censored data gives inconsistent estimates of the coefficients. The model is estimated by maximum likelihood.",
+            "title": "The Tobit model"
+          },
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          }
+        ],
+        "citations": [
+          "mle"
+        ],
+        "latency_ms": 25.68498899999838,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.6666666666666666,
+          "detail": {
+            "precision": 0.5,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 25.68498899999838,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q19",
+      "question": "In k-fold validation, how often is each fold held out?",
+      "tags": [
+        "ml"
+      ],
+      "prediction": {
+        "answer": "In k-fold cross-validation the data are split into k folds and each fold is used once as the validation set. [cross-validation]",
+        "retrieved": [
+          {
+            "id": "cross-validation",
+            "text": "Cross-validation estimates how well a model generalises to unseen data. In k-fold cross-validation the data are split into k folds and each fold is used once as the validation set. Five and ten folds are common choices. For time series, folds must respect temporal order to avoid leaking future information into training. Nested cross-validation separates hyperparameter tuning from performance estimation.",
+            "title": "Cross-validation"
+          },
+          {
+            "id": "retrieval-metrics",
+            "text": "Recall at k is the share of relevant documents that appear among the top k results. Mean reciprocal rank averages the inverse of the rank of the first relevant document. Normalised discounted cumulative gain rewards relevant documents more when they are ranked higher, using a logarithmic discount. These metrics need relevance judgements that say which documents answer each query.",
+            "title": "Retrieval metrics"
+          },
+          {
+            "id": "bm25",
+            "text": "BM25 is a lexical ranking function used by search engines. It scores a document by summing, over the query terms, the inverse document frequency of each term multiplied by a saturated term frequency. The parameter k1 controls how quickly term frequency saturates and is usually between 1.2 and 2.0. The parameter b controls document length normalisation and is usually set to 0.75. BM25 remains a strong baseline for retrieval and is often combined with dense embeddings in hybrid search.",
+            "title": "BM25 ranking"
+          }
+        ],
+        "citations": [
+          "cross-validation"
+        ],
+        "latency_ms": 27.098614000010457,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.9090909090909091,
+          "detail": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.9090909090909091,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 27.098614000010457,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q20",
+      "question": "Why must time ordering be preserved when validating forecasting models?",
+      "tags": [
+        "ml"
+      ],
+      "prediction": {
+        "answer": "For time series, folds must respect temporal order to avoid leaking future information into training. [cross-validation]",
+        "retrieved": [
+          {
+            "id": "cross-validation",
+            "text": "Cross-validation estimates how well a model generalises to unseen data. In k-fold cross-validation the data are split into k folds and each fold is used once as the validation set. Five and ten folds are common choices. For time series, folds must respect temporal order to avoid leaking future information into training. Nested cross-validation separates hyperparameter tuning from performance estimation.",
+            "title": "Cross-validation"
+          },
+          {
+            "id": "jackknife",
+            "text": "The jackknife is an older resampling method that recomputes a statistic while leaving out one observation at a time. It provides estimates of bias and standard error. The jackknife is used inside the BCa bootstrap interval to estimate the acceleration constant. It can fail for non-smooth statistics such as the median.",
+            "title": "The jackknife"
+          },
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          }
+        ],
+        "citations": [
+          "cross-validation"
+        ],
+        "latency_ms": 54.23306199999445,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7407407407407408,
+          "detail": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8333333333333334
+          }
+        },
+        "rouge_l": {
+          "value": 0.6666666666666665,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 54.23306199999445,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q21",
+      "question": "What is the purpose of nesting cross-validation loops?",
+      "tags": [
+        "ml"
+      ],
+      "prediction": {
+        "answer": "Nested cross-validation separates hyperparameter tuning from performance estimation. [cross-validation]",
+        "retrieved": [
+          {
+            "id": "cross-validation",
+            "text": "Cross-validation estimates how well a model generalises to unseen data. In k-fold cross-validation the data are split into k folds and each fold is used once as the validation set. Five and ten folds are common choices. For time series, folds must respect temporal order to avoid leaking future information into training. Nested cross-validation separates hyperparameter tuning from performance estimation.",
+            "title": "Cross-validation"
+          },
+          {
+            "id": "dense-retrieval",
+            "text": "Dense retrieval encodes questions and passages as embedding vectors and ranks passages by vector similarity. Bi-encoders embed the query and the documents separately, so document vectors can be indexed in advance. Cross-encoders read the query and a passage together and are used to rerank a short list of candidates. Hybrid search merges lexical and dense rankings, for example with reciprocal rank fusion.",
+            "title": "Dense retrieval"
+          },
+          {
+            "id": "overfitting",
+            "text": "Overfitting happens when a model learns noise in the training data and performs poorly on new data. Regularisation reduces overfitting by penalising model complexity. Ridge regression adds an L2 penalty on the coefficients, while the lasso adds an L1 penalty that can set coefficients exactly to zero. Dropout is a regularisation technique for neural networks that randomly deactivates units during training. Early stopping halts training when validation performance stops improving.",
+            "title": "Overfitting and regularisation"
+          }
+        ],
+        "citations": [
+          "cross-validation"
+        ],
+        "latency_ms": 37.232912000007445,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7999999999999999,
+          "detail": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571
+          }
+        },
+        "rouge_l": {
+          "value": 0.7999999999999999,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 37.232912000007445,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q22",
+      "question": "Which penalty can shrink coefficients exactly to zero?",
+      "tags": [
+        "ml"
+      ],
+      "prediction": {
+        "answer": "Ridge regression adds an L2 penalty on the coefficients, while the lasso adds an L1 penalty that can set coefficients exactly to zero. [overfitting]",
+        "retrieved": [
+          {
+            "id": "overfitting",
+            "text": "Overfitting happens when a model learns noise in the training data and performs poorly on new data. Regularisation reduces overfitting by penalising model complexity. Ridge regression adds an L2 penalty on the coefficients, while the lasso adds an L1 penalty that can set coefficients exactly to zero. Dropout is a regularisation technique for neural networks that randomly deactivates units during training. Early stopping halts training when validation performance stops improving.",
+            "title": "Overfitting and regularisation"
+          },
+          {
+            "id": "tobit",
+            "text": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. It assumes a latent variable that is linear in the regressors with a normally distributed error. The observed outcome equals the latent variable only above or below a censoring threshold. Ordinary least squares on censored data gives inconsistent estimates of the coefficients. The model is estimated by maximum likelihood.",
+            "title": "The Tobit model"
+          },
+          {
+            "id": "bleu-rouge",
+            "text": "BLEU measures n-gram precision of a candidate text against references and applies a brevity penalty. It was designed for machine translation. ROUGE is a family of recall-oriented metrics designed for summarisation. ROUGE-L is based on the longest common subsequence between the candidate and the reference. Lexical overlap metrics correlate poorly with human judgement when valid answers are paraphrased.",
+            "title": "BLEU and ROUGE"
+          }
+        ],
+        "citations": [
+          "overfitting"
+        ],
+        "latency_ms": 55.159007000000315,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.18181818181818182,
+          "detail": {
+            "precision": 0.10526315789473684,
+            "recall": 0.6666666666666666
+          }
+        },
+        "rouge_l": {
+          "value": 0.18181818181818182,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 55.159007000000315,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q23",
+      "question": "What happens to units when dropout is applied?",
+      "tags": [
+        "ml"
+      ],
+      "prediction": {
+        "answer": "Dropout is a regularisation technique for neural networks that randomly deactivates units during training. [overfitting]",
+        "retrieved": [
+          {
+            "id": "overfitting",
+            "text": "Overfitting happens when a model learns noise in the training data and performs poorly on new data. Regularisation reduces overfitting by penalising model complexity. Ridge regression adds an L2 penalty on the coefficients, while the lasso adds an L1 penalty that can set coefficients exactly to zero. Dropout is a regularisation technique for neural networks that randomly deactivates units during training. Early stopping halts training when validation performance stops improving.",
+            "title": "Overfitting and regularisation"
+          },
+          {
+            "id": "bleu-rouge",
+            "text": "BLEU measures n-gram precision of a candidate text against references and applies a brevity penalty. It was designed for machine translation. ROUGE is a family of recall-oriented metrics designed for summarisation. ROUGE-L is based on the longest common subsequence between the candidate and the reference. Lexical overlap metrics correlate poorly with human judgement when valid answers are paraphrased.",
+            "title": "BLEU and ROUGE"
+          },
+          {
+            "id": "multiple-testing",
+            "text": "Testing several hypotheses at once inflates the probability of at least one false positive, called the family-wise error rate. The Bonferroni correction multiplies each p-value by the number of tests. The Holm procedure is a step-down method that sorts p-values and applies progressively smaller multipliers. Holm controls the family-wise error rate and is uniformly more powerful than Bonferroni. The Benjamini-Hochberg procedure instead controls the false discovery rate.",
+            "title": "Multiple testing"
+          }
+        ],
+        "citations": [
+          "overfitting"
+        ],
+        "latency_ms": 37.37165100000084,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.608695652173913,
+          "detail": {
+            "precision": 0.5384615384615384,
+            "recall": 0.7
+          }
+        },
+        "rouge_l": {
+          "value": 0.4347826086956522,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 37.37165100000084,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q24",
+      "question": "What triggers early stopping?",
+      "tags": [
+        "ml"
+      ],
+      "prediction": {
+        "answer": "Early stopping halts training when validation performance stops improving. [overfitting]",
+        "retrieved": [
+          {
+            "id": "overfitting",
+            "text": "Overfitting happens when a model learns noise in the training data and performs poorly on new data. Regularisation reduces overfitting by penalising model complexity. Ridge regression adds an L2 penalty on the coefficients, while the lasso adds an L1 penalty that can set coefficients exactly to zero. Dropout is a regularisation technique for neural networks that randomly deactivates units during training. Early stopping halts training when validation performance stops improving.",
+            "title": "Overfitting and regularisation"
+          },
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          },
+          {
+            "id": "permutation",
+            "text": "A permutation test computes a p-value by comparing the observed statistic with its distribution under random relabelling of the data. For paired data, the sign-flip test randomly flips the sign of each paired difference. The test is exact when the null distribution is symmetric, and it requires no normality assumption. When all sign patterns cannot be enumerated, a Monte Carlo sample of permutations is used and one is added to the numerator and denominator.",
+            "title": "Permutation tests"
+          }
+        ],
+        "citations": [
+          "overfitting"
+        ],
+        "latency_ms": 26.039758999999663,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.8750000000000001,
+          "detail": {
+            "precision": 0.7777777777777778,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.75,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 26.039758999999663,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q25",
+      "question": "Which paper introduced transformers?",
+      "tags": [
+        "llm"
+      ],
+      "prediction": {
+        "answer": "The transformer architecture was introduced in the 2017 paper Attention Is All You Need. [attention]",
+        "retrieved": [
+          {
+            "id": "attention",
+            "text": "The transformer architecture was introduced in the 2017 paper Attention Is All You Need. Self-attention lets every token weigh every other token in the sequence. Scaled dot-product attention divides the query-key dot products by the square root of the key dimension before the softmax. Multi-head attention runs several attention operations in parallel on different learned projections. Because attention has no notion of order, transformers add positional encodings to the token embeddings.",
+            "title": "Attention and transformers"
+          },
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          },
+          {
+            "id": "permutation",
+            "text": "A permutation test computes a p-value by comparing the observed statistic with its distribution under random relabelling of the data. For paired data, the sign-flip test randomly flips the sign of each paired difference. The test is exact when the null distribution is symmetric, and it requires no normality assumption. When all sign patterns cannot be enumerated, a Monte Carlo sample of permutations is used and one is added to the numerator and denominator.",
+            "title": "Permutation tests"
+          }
+        ],
+        "citations": [
+          "attention"
+        ],
+        "latency_ms": 54.648348000000624,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7368421052631579,
+          "detail": {
+            "precision": 0.5833333333333334,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.5263157894736842,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 54.648348000000624,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q26",
+      "question": "By what are query-key dot products scaled in attention?",
+      "tags": [
+        "llm"
+      ],
+      "prediction": {
+        "answer": "Scaled dot-product attention divides the query-key dot products by the square root of the key dimension before the softmax. [attention]",
+        "retrieved": [
+          {
+            "id": "attention",
+            "text": "The transformer architecture was introduced in the 2017 paper Attention Is All You Need. Self-attention lets every token weigh every other token in the sequence. Scaled dot-product attention divides the query-key dot products by the square root of the key dimension before the softmax. Multi-head attention runs several attention operations in parallel on different learned projections. Because attention has no notion of order, transformers add positional encodings to the token embeddings.",
+            "title": "Attention and transformers"
+          },
+          {
+            "id": "lora",
+            "text": "Low-Rank Adaptation, or LoRA, fine-tunes a large model by freezing its weights and learning small low-rank update matrices. The update to a weight matrix is the product of two matrices whose inner dimension is the rank r. The scaling factor alpha divided by r controls the magnitude of the update. QLoRA combines LoRA with a base model quantised to 4 bits, which allows fine-tuning large models on a single GPU. LoRA adapters are small files that can be merged into the base weights after training.",
+            "title": "LoRA fine-tuning"
+          },
+          {
+            "id": "dense-retrieval",
+            "text": "Dense retrieval encodes questions and passages as embedding vectors and ranks passages by vector similarity. Bi-encoders embed the query and the documents separately, so document vectors can be indexed in advance. Cross-encoders read the query and a passage together and are used to rerank a short list of candidates. Hybrid search merges lexical and dense rankings, for example with reciprocal rank fusion.",
+            "title": "Dense retrieval"
+          }
+        ],
+        "citations": [
+          "attention"
+        ],
+        "latency_ms": 32.09512300000483,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.6363636363636364,
+          "detail": {
+            "precision": 0.4666666666666667,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.6363636363636364,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 32.09512300000483,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q27",
+      "question": "Why are positional encodings added to token embeddings?",
+      "tags": [
+        "llm"
+      ],
+      "prediction": {
+        "answer": "Because attention has no notion of order, transformers add positional encodings to the token embeddings. [attention]",
+        "retrieved": [
+          {
+            "id": "attention",
+            "text": "The transformer architecture was introduced in the 2017 paper Attention Is All You Need. Self-attention lets every token weigh every other token in the sequence. Scaled dot-product attention divides the query-key dot products by the square root of the key dimension before the softmax. Multi-head attention runs several attention operations in parallel on different learned projections. Because attention has no notion of order, transformers add positional encodings to the token embeddings.",
+            "title": "Attention and transformers"
+          },
+          {
+            "id": "permutation",
+            "text": "A permutation test computes a p-value by comparing the observed statistic with its distribution under random relabelling of the data. For paired data, the sign-flip test randomly flips the sign of each paired difference. The test is exact when the null distribution is symmetric, and it requires no normality assumption. When all sign patterns cannot be enumerated, a Monte Carlo sample of permutations is used and one is added to the numerator and denominator.",
+            "title": "Permutation tests"
+          },
+          {
+            "id": "bm25",
+            "text": "BM25 is a lexical ranking function used by search engines. It scores a document by summing, over the query terms, the inverse document frequency of each term multiplied by a saturated term frequency. The parameter k1 controls how quickly term frequency saturates and is usually between 1.2 and 2.0. The parameter b controls document length normalisation and is usually set to 0.75. BM25 remains a strong baseline for retrieval and is often combined with dense embeddings in hybrid search.",
+            "title": "BM25 ranking"
+          }
+        ],
+        "citations": [
+          "attention"
+        ],
+        "latency_ms": 38.497221999989506,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.6666666666666666,
+          "detail": {
+            "precision": 0.5,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 38.497221999989506,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q28",
+      "question": "What does low-rank adaptation train while the base weights stay frozen?",
+      "tags": [
+        "llm"
+      ],
+      "prediction": {
+        "answer": "Low-Rank Adaptation, or LoRA, fine-tunes a large model by freezing its weights and learning small low-rank update matrices. [lora]",
+        "retrieved": [
+          {
+            "id": "lora",
+            "text": "Low-Rank Adaptation, or LoRA, fine-tunes a large model by freezing its weights and learning small low-rank update matrices. The update to a weight matrix is the product of two matrices whose inner dimension is the rank r. The scaling factor alpha divided by r controls the magnitude of the update. QLoRA combines LoRA with a base model quantised to 4 bits, which allows fine-tuning large models on a single GPU. LoRA adapters are small files that can be merged into the base weights after training.",
+            "title": "LoRA fine-tuning"
+          },
+          {
+            "id": "overfitting",
+            "text": "Overfitting happens when a model learns noise in the training data and performs poorly on new data. Regularisation reduces overfitting by penalising model complexity. Ridge regression adds an L2 penalty on the coefficients, while the lasso adds an L1 penalty that can set coefficients exactly to zero. Dropout is a regularisation technique for neural networks that randomly deactivates units during training. Early stopping halts training when validation performance stops improving.",
+            "title": "Overfitting and regularisation"
+          },
+          {
+            "id": "quantization",
+            "text": "Quantisation stores neural network weights with fewer bits, for example 8-bit or 4-bit integers instead of 16-bit floats. It reduces memory use and can speed up inference on a GPU. The 4-bit NormalFloat format was designed for normally distributed weights. Quantisation can slightly reduce accuracy, which is why quantised models should be re-evaluated.",
+            "title": "Model quantisation"
+          }
+        ],
+        "citations": [
+          "lora"
+        ],
+        "latency_ms": 35.96303000000489,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.3846153846153846,
+          "detail": {
+            "precision": 0.29411764705882354,
+            "recall": 0.5555555555555556
+          }
+        },
+        "rouge_l": {
+          "value": 0.30769230769230765,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 35.96303000000489,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q29",
+      "question": "Which factor scales the LoRA weight updates?",
+      "tags": [
+        "llm"
+      ],
+      "prediction": {
+        "answer": "Low-Rank Adaptation, or LoRA, fine-tunes a large model by freezing its weights and learning small low-rank update matrices. [lora]",
+        "retrieved": [
+          {
+            "id": "lora",
+            "text": "Low-Rank Adaptation, or LoRA, fine-tunes a large model by freezing its weights and learning small low-rank update matrices. The update to a weight matrix is the product of two matrices whose inner dimension is the rank r. The scaling factor alpha divided by r controls the magnitude of the update. QLoRA combines LoRA with a base model quantised to 4 bits, which allows fine-tuning large models on a single GPU. LoRA adapters are small files that can be merged into the base weights after training.",
+            "title": "LoRA fine-tuning"
+          },
+          {
+            "id": "quantization",
+            "text": "Quantisation stores neural network weights with fewer bits, for example 8-bit or 4-bit integers instead of 16-bit floats. It reduces memory use and can speed up inference on a GPU. The 4-bit NormalFloat format was designed for normally distributed weights. Quantisation can slightly reduce accuracy, which is why quantised models should be re-evaluated.",
+            "title": "Model quantisation"
+          },
+          {
+            "id": "gradient-descent",
+            "text": "Gradient descent updates parameters in the direction opposite to the gradient of the loss. Stochastic gradient descent estimates the gradient from mini-batches of training examples. Adam adapts the learning rate of each parameter using running averages of the gradients and of their squares. A learning rate that is too high makes training diverge.",
+            "title": "Gradient descent"
+          }
+        ],
+        "citations": [
+          "lora"
+        ],
+        "latency_ms": 48.941678000005595,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.08333333333333333,
+          "detail": {
+            "precision": 0.058823529411764705,
+            "recall": 0.14285714285714285
+          }
+        },
+        "rouge_l": {
+          "value": 0.08333333333333333,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 48.941678000005595,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q30",
+      "question": "How does QLoRA allow fine-tuning big models on one GPU?",
+      "tags": [
+        "llm"
+      ],
+      "prediction": {
+        "answer": "QLoRA combines LoRA with a base model quantised to 4 bits, which allows fine-tuning large models on a single GPU. [lora]",
+        "retrieved": [
+          {
+            "id": "lora",
+            "text": "Low-Rank Adaptation, or LoRA, fine-tunes a large model by freezing its weights and learning small low-rank update matrices. The update to a weight matrix is the product of two matrices whose inner dimension is the rank r. The scaling factor alpha divided by r controls the magnitude of the update. QLoRA combines LoRA with a base model quantised to 4 bits, which allows fine-tuning large models on a single GPU. LoRA adapters are small files that can be merged into the base weights after training.",
+            "title": "LoRA fine-tuning"
+          },
+          {
+            "id": "quantization",
+            "text": "Quantisation stores neural network weights with fewer bits, for example 8-bit or 4-bit integers instead of 16-bit floats. It reduces memory use and can speed up inference on a GPU. The 4-bit NormalFloat format was designed for normally distributed weights. Quantisation can slightly reduce accuracy, which is why quantised models should be re-evaluated.",
+            "title": "Model quantisation"
+          },
+          {
+            "id": "cross-validation",
+            "text": "Cross-validation estimates how well a model generalises to unseen data. In k-fold cross-validation the data are split into k folds and each fold is used once as the validation set. Five and ten folds are common choices. For time series, folds must respect temporal order to avoid leaking future information into training. Nested cross-validation separates hyperparameter tuning from performance estimation.",
+            "title": "Cross-validation"
+          }
+        ],
+        "citations": [
+          "lora"
+        ],
+        "latency_ms": 37.94820599999582,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.6428571428571429,
+          "detail": {
+            "precision": 0.5,
+            "recall": 0.9
+          }
+        },
+        "rouge_l": {
+          "value": 0.6428571428571429,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 37.94820599999582,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q31",
+      "question": "How do retrieval-augmented systems ground generated answers?",
+      "tags": [
+        "llm",
+        "retrieval"
+      ],
+      "prediction": {
+        "answer": "Retrieval-augmented generation, or RAG, combines a retriever with a language model. [rag]",
+        "retrieved": [
+          {
+            "id": "rag",
+            "text": "Retrieval-augmented generation, or RAG, combines a retriever with a language model. The retriever selects passages relevant to the question from a document collection. The passages are inserted into the prompt so that the model can ground its answer in them. RAG reduces hallucination and lets a system use knowledge that was not in the training data. Answers can cite the passages they rely on, which makes them easier to verify.",
+            "title": "Retrieval-augmented generation"
+          },
+          {
+            "id": "llm-judge",
+            "text": "LLM-as-a-judge uses a language model to grade the outputs of another system against a rubric. Judges are cheaper and faster than human raters but have known biases. Position bias favours the answer shown first in pairwise comparisons. Verbosity bias favours longer answers. Asking the judge to reason before giving a score and anchoring each score level with a description improve agreement with human raters.",
+            "title": "LLM as a judge"
+          },
+          {
+            "id": "retrieval-metrics",
+            "text": "Recall at k is the share of relevant documents that appear among the top k results. Mean reciprocal rank averages the inverse of the rank of the first relevant document. Normalised discounted cumulative gain rewards relevant documents more when they are ranked higher, using a logarithmic discount. These metrics need relevance judgements that say which documents answer each query.",
+            "title": "Retrieval metrics"
+          }
+        ],
+        "citations": [
+          "rag"
+        ],
+        "latency_ms": 48.03909199999623,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.08695652173913043,
+          "detail": {
+            "precision": 0.1111111111111111,
+            "recall": 0.07142857142857142
+          }
+        },
+        "rouge_l": {
+          "value": 0.08695652173913043,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 48.03909199999623,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q32",
+      "question": "Why should generated answers cite passages?",
+      "tags": [
+        "llm",
+        "retrieval"
+      ],
+      "prediction": {
+        "answer": "Answers can cite the passages they rely on, which makes them easier to verify. [rag]",
+        "retrieved": [
+          {
+            "id": "rag",
+            "text": "Retrieval-augmented generation, or RAG, combines a retriever with a language model. The retriever selects passages relevant to the question from a document collection. The passages are inserted into the prompt so that the model can ground its answer in them. RAG reduces hallucination and lets a system use knowledge that was not in the training data. Answers can cite the passages they rely on, which makes them easier to verify.",
+            "title": "Retrieval-augmented generation"
+          },
+          {
+            "id": "dense-retrieval",
+            "text": "Dense retrieval encodes questions and passages as embedding vectors and ranks passages by vector similarity. Bi-encoders embed the query and the documents separately, so document vectors can be indexed in advance. Cross-encoders read the query and a passage together and are used to rerank a short list of candidates. Hybrid search merges lexical and dense rankings, for example with reciprocal rank fusion.",
+            "title": "Dense retrieval"
+          },
+          {
+            "id": "quantization",
+            "text": "Quantisation stores neural network weights with fewer bits, for example 8-bit or 4-bit integers instead of 16-bit floats. It reduces memory use and can speed up inference on a GPU. The 4-bit NormalFloat format was designed for normally distributed weights. Quantisation can slightly reduce accuracy, which is why quantised models should be re-evaluated.",
+            "title": "Model quantisation"
+          }
+        ],
+        "citations": [
+          "rag"
+        ],
+        "latency_ms": 50.89111499999888,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7500000000000001,
+          "detail": {
+            "precision": 0.6923076923076923,
+            "recall": 0.8181818181818182
+          }
+        },
+        "rouge_l": {
+          "value": 0.7500000000000001,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 50.89111499999888,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q33",
+      "question": "Which BM25 setting normalises for document length, and what value is typical?",
+      "tags": [
+        "retrieval"
+      ],
+      "prediction": {
+        "answer": "The parameter b controls document length normalisation and is usually set to 0.75. [bm25]",
+        "retrieved": [
+          {
+            "id": "bm25",
+            "text": "BM25 is a lexical ranking function used by search engines. It scores a document by summing, over the query terms, the inverse document frequency of each term multiplied by a saturated term frequency. The parameter k1 controls how quickly term frequency saturates and is usually between 1.2 and 2.0. The parameter b controls document length normalisation and is usually set to 0.75. BM25 remains a strong baseline for retrieval and is often combined with dense embeddings in hybrid search.",
+            "title": "BM25 ranking"
+          },
+          {
+            "id": "retrieval-metrics",
+            "text": "Recall at k is the share of relevant documents that appear among the top k results. Mean reciprocal rank averages the inverse of the rank of the first relevant document. Normalised discounted cumulative gain rewards relevant documents more when they are ranked higher, using a logarithmic discount. These metrics need relevance judgements that say which documents answer each query.",
+            "title": "Retrieval metrics"
+          },
+          {
+            "id": "dense-retrieval",
+            "text": "Dense retrieval encodes questions and passages as embedding vectors and ranks passages by vector similarity. Bi-encoders embed the query and the documents separately, so document vectors can be indexed in advance. Cross-encoders read the query and a passage together and are used to rerank a short list of candidates. Hybrid search merges lexical and dense rankings, for example with reciprocal rank fusion.",
+            "title": "Dense retrieval"
+          }
+        ],
+        "citations": [
+          "bm25"
+        ],
+        "latency_ms": 42.392037999988474,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.9166666666666666,
+          "detail": {
+            "precision": 0.9166666666666666,
+            "recall": 0.9166666666666666
+          }
+        },
+        "rouge_l": {
+          "value": 0.9166666666666666,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 42.392037999988474,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q34",
+      "question": "Which values are usual for the term saturation parameter k1?",
+      "tags": [
+        "retrieval"
+      ],
+      "prediction": {
+        "answer": "The parameter k1 controls how quickly term frequency saturates and is usually between 1.2 and 2.0. [bm25]",
+        "retrieved": [
+          {
+            "id": "bm25",
+            "text": "BM25 is a lexical ranking function used by search engines. It scores a document by summing, over the query terms, the inverse document frequency of each term multiplied by a saturated term frequency. The parameter k1 controls how quickly term frequency saturates and is usually between 1.2 and 2.0. The parameter b controls document length normalisation and is usually set to 0.75. BM25 remains a strong baseline for retrieval and is often combined with dense embeddings in hybrid search.",
+            "title": "BM25 ranking"
+          },
+          {
+            "id": "gradient-descent",
+            "text": "Gradient descent updates parameters in the direction opposite to the gradient of the loss. Stochastic gradient descent estimates the gradient from mini-batches of training examples. Adam adapts the learning rate of each parameter using running averages of the gradients and of their squares. A learning rate that is too high makes training diverge.",
+            "title": "Gradient descent"
+          },
+          {
+            "id": "censoring",
+            "text": "A variable is censored when values beyond a threshold are recorded at the threshold, such as zero hours worked. A sample is truncated when observations beyond the threshold are missing entirely. Survival analysis deals with right-censored durations, for example patients still alive at the end of a study. The Heckman selection model addresses a related problem of non-random sample selection.",
+            "title": "Censoring and truncation"
+          }
+        ],
+        "citations": [
+          "bm25"
+        ],
+        "latency_ms": 47.78264700000534,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.5833333333333334,
+          "detail": {
+            "precision": 0.4666666666666667,
+            "recall": 0.7777777777777778
+          }
+        },
+        "rouge_l": {
+          "value": 0.33333333333333337,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 47.78264700000534,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q35",
+      "question": "What is averaged by mean reciprocal rank?",
+      "tags": [
+        "retrieval"
+      ],
+      "prediction": {
+        "answer": "Mean reciprocal rank averages the inverse of the rank of the first relevant document. [retrieval-metrics]",
+        "retrieved": [
+          {
+            "id": "retrieval-metrics",
+            "text": "Recall at k is the share of relevant documents that appear among the top k results. Mean reciprocal rank averages the inverse of the rank of the first relevant document. Normalised discounted cumulative gain rewards relevant documents more when they are ranked higher, using a logarithmic discount. These metrics need relevance judgements that say which documents answer each query.",
+            "title": "Retrieval metrics"
+          },
+          {
+            "id": "dense-retrieval",
+            "text": "Dense retrieval encodes questions and passages as embedding vectors and ranks passages by vector similarity. Bi-encoders embed the query and the documents separately, so document vectors can be indexed in advance. Cross-encoders read the query and a passage together and are used to rerank a short list of candidates. Hybrid search merges lexical and dense rankings, for example with reciprocal rank fusion.",
+            "title": "Dense retrieval"
+          },
+          {
+            "id": "lora",
+            "text": "Low-Rank Adaptation, or LoRA, fine-tunes a large model by freezing its weights and learning small low-rank update matrices. The update to a weight matrix is the product of two matrices whose inner dimension is the rank r. The scaling factor alpha divided by r controls the magnitude of the update. QLoRA combines LoRA with a base model quantised to 4 bits, which allows fine-tuning large models on a single GPU. LoRA adapters are small files that can be merged into the base weights after training.",
+            "title": "LoRA fine-tuning"
+          }
+        ],
+        "citations": [
+          "retrieval-metrics"
+        ],
+        "latency_ms": 35.83845600000757,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7777777777777778,
+          "detail": {
+            "precision": 0.6363636363636364,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.7777777777777778,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 35.83845600000757,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q36",
+      "question": "How does discounted cumulative gain favour relevant documents ranked higher?",
+      "tags": [
+        "retrieval"
+      ],
+      "prediction": {
+        "answer": "Normalised discounted cumulative gain rewards relevant documents more when they are ranked higher, using a logarithmic discount. [retrieval-metrics]",
+        "retrieved": [
+          {
+            "id": "retrieval-metrics",
+            "text": "Recall at k is the share of relevant documents that appear among the top k results. Mean reciprocal rank averages the inverse of the rank of the first relevant document. Normalised discounted cumulative gain rewards relevant documents more when they are ranked higher, using a logarithmic discount. These metrics need relevance judgements that say which documents answer each query.",
+            "title": "Retrieval metrics"
+          },
+          {
+            "id": "bm25",
+            "text": "BM25 is a lexical ranking function used by search engines. It scores a document by summing, over the query terms, the inverse document frequency of each term multiplied by a saturated term frequency. The parameter k1 controls how quickly term frequency saturates and is usually between 1.2 and 2.0. The parameter b controls document length normalisation and is usually set to 0.75. BM25 remains a strong baseline for retrieval and is often combined with dense embeddings in hybrid search.",
+            "title": "BM25 ranking"
+          },
+          {
+            "id": "dense-retrieval",
+            "text": "Dense retrieval encodes questions and passages as embedding vectors and ranks passages by vector similarity. Bi-encoders embed the query and the documents separately, so document vectors can be indexed in advance. Cross-encoders read the query and a passage together and are used to rerank a short list of candidates. Hybrid search merges lexical and dense rankings, for example with reciprocal rank fusion.",
+            "title": "Dense retrieval"
+          }
+        ],
+        "citations": [
+          "retrieval-metrics"
+        ],
+        "latency_ms": 31.558884999995485,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.6153846153846154,
+          "detail": {
+            "precision": 0.5,
+            "recall": 0.8
+          }
+        },
+        "rouge_l": {
+          "value": 0.6153846153846154,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 31.558884999995485,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q37",
+      "question": "Which bias makes judges prefer whichever answer is shown first?",
+      "tags": [
+        "llm",
+        "evaluation"
+      ],
+      "prediction": {
+        "answer": "Position bias favours the answer shown first in pairwise comparisons. [llm-judge]",
+        "retrieved": [
+          {
+            "id": "llm-judge",
+            "text": "LLM-as-a-judge uses a language model to grade the outputs of another system against a rubric. Judges are cheaper and faster than human raters but have known biases. Position bias favours the answer shown first in pairwise comparisons. Verbosity bias favours longer answers. Asking the judge to reason before giving a score and anchoring each score level with a description improve agreement with human raters.",
+            "title": "LLM as a judge"
+          },
+          {
+            "id": "rag",
+            "text": "Retrieval-augmented generation, or RAG, combines a retriever with a language model. The retriever selects passages relevant to the question from a document collection. The passages are inserted into the prompt so that the model can ground its answer in them. RAG reduces hallucination and lets a system use knowledge that was not in the training data. Answers can cite the passages they rely on, which makes them easier to verify.",
+            "title": "Retrieval-augmented generation"
+          },
+          {
+            "id": "retrieval-metrics",
+            "text": "Recall at k is the share of relevant documents that appear among the top k results. Mean reciprocal rank averages the inverse of the rank of the first relevant document. Normalised discounted cumulative gain rewards relevant documents more when they are ranked higher, using a logarithmic discount. These metrics need relevance judgements that say which documents answer each query.",
+            "title": "Retrieval metrics"
+          }
+        ],
+        "citations": [
+          "llm-judge"
+        ],
+        "latency_ms": 36.14268300000845,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.8888888888888888,
+          "detail": {
+            "precision": 0.8888888888888888,
+            "recall": 0.8888888888888888
+          }
+        },
+        "rouge_l": {
+          "value": 0.8888888888888888,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 36.14268300000845,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q38",
+      "question": "Which judging practices improve agreement with human raters?",
+      "tags": [
+        "llm",
+        "evaluation"
+      ],
+      "prediction": {
+        "answer": "Asking the judge to reason before giving a score and anchoring each score level with a description improve agreement with human raters. [llm-judge]",
+        "retrieved": [
+          {
+            "id": "llm-judge",
+            "text": "LLM-as-a-judge uses a language model to grade the outputs of another system against a rubric. Judges are cheaper and faster than human raters but have known biases. Position bias favours the answer shown first in pairwise comparisons. Verbosity bias favours longer answers. Asking the judge to reason before giving a score and anchoring each score level with a description improve agreement with human raters.",
+            "title": "LLM as a judge"
+          },
+          {
+            "id": "summarisation-eval",
+            "text": "Summaries are evaluated for coverage of the source, factual consistency and fluency. Reference-based metrics compare a summary with human-written references. Reference-free methods check whether each statement in the summary is supported by the source document. Human evaluation remains the reference standard but is slow and costly.",
+            "title": "Evaluating summaries"
+          },
+          {
+            "id": "bleu-rouge",
+            "text": "BLEU measures n-gram precision of a candidate text against references and applies a brevity penalty. It was designed for machine translation. ROUGE is a family of recall-oriented metrics designed for summarisation. ROUGE-L is based on the longest common subsequence between the candidate and the reference. Lexical overlap metrics correlate poorly with human judgement when valid answers are paraphrased.",
+            "title": "BLEU and ROUGE"
+          }
+        ],
+        "citations": [
+          "llm-judge"
+        ],
+        "latency_ms": 24.898437000004492,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7499999999999999,
+          "detail": {
+            "precision": 0.631578947368421,
+            "recall": 0.9230769230769231
+          }
+        },
+        "rouge_l": {
+          "value": 0.7499999999999999,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 24.898437000004492,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q39",
+      "question": "On which subsequence is ROUGE-L based?",
+      "tags": [
+        "evaluation"
+      ],
+      "prediction": {
+        "answer": "ROUGE-L is based on the longest common subsequence between the candidate and the reference. [bleu-rouge]",
+        "retrieved": [
+          {
+            "id": "bleu-rouge",
+            "text": "BLEU measures n-gram precision of a candidate text against references and applies a brevity penalty. It was designed for machine translation. ROUGE is a family of recall-oriented metrics designed for summarisation. ROUGE-L is based on the longest common subsequence between the candidate and the reference. Lexical overlap metrics correlate poorly with human judgement when valid answers are paraphrased.",
+            "title": "BLEU and ROUGE"
+          },
+          {
+            "id": "summarisation-eval",
+            "text": "Summaries are evaluated for coverage of the source, factual consistency and fluency. Reference-based metrics compare a summary with human-written references. Reference-free methods check whether each statement in the summary is supported by the source document. Human evaluation remains the reference standard but is slow and costly.",
+            "title": "Evaluating summaries"
+          },
+          {
+            "id": "bootstrap",
+            "text": "The bootstrap is a resampling method introduced by Bradley Efron in 1979. It estimates the sampling distribution of a statistic by repeatedly drawing samples with replacement from the observed data. Each resample has the same size as the original sample. The percentile interval takes quantiles of the bootstrap distribution directly. The BCa interval adds a bias correction and an acceleration constant, which makes it second-order accurate.",
+            "title": "The bootstrap"
+          }
+        ],
+        "citations": [
+          "bleu-rouge"
+        ],
+        "latency_ms": 30.60193999999683,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.7777777777777778,
+          "detail": {
+            "precision": 0.6363636363636364,
+            "recall": 1.0
+          }
+        },
+        "rouge_l": {
+          "value": 0.7777777777777778,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 30.60193999999683,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "q40",
+      "question": "What makes a variable a confounder?",
+      "tags": [
+        "statistics",
+        "causal"
+      ],
+      "prediction": {
+        "answer": "A confounder is a variable that influences both the treatment and the outcome. [causal]",
+        "retrieved": [
+          {
+            "id": "causal",
+            "text": "Causal inference estimates the effect of an intervention rather than an association. In a randomised controlled trial, random assignment makes treatment independent of confounders. With observational data, methods such as propensity score matching, instrumental variables and difference-in-differences rely on explicit identification assumptions. A confounder is a variable that influences both the treatment and the outcome.",
+            "title": "Causal inference"
+          },
+          {
+            "id": "tobit",
+            "text": "The Tobit model was proposed by James Tobin in 1958 for censored dependent variables. It assumes a latent variable that is linear in the regressors with a normally distributed error. The observed outcome equals the latent variable only above or below a censoring threshold. Ordinary least squares on censored data gives inconsistent estimates of the coefficients. The model is estimated by maximum likelihood.",
+            "title": "The Tobit model"
+          },
+          {
+            "id": "censoring",
+            "text": "A variable is censored when values beyond a threshold are recorded at the threshold, such as zero hours worked. A sample is truncated when observations beyond the threshold are missing entirely. Survival analysis deals with right-censored durations, for example patients still alive at the end of a study. The Heckman selection model addresses a related problem of non-random sample selection.",
+            "title": "Censoring and truncation"
+          }
+        ],
+        "citations": [
+          "causal"
+        ],
+        "latency_ms": 43.659988000001704,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "cost_usd": 0.0,
+        "error": null,
+        "cached": false,
+        "raw": {}
+      },
+      "scores": {
+        "token_f1": {
+          "value": 0.6666666666666667,
+          "detail": {
+            "precision": 0.5555555555555556,
+            "recall": 0.8333333333333334
+          }
+        },
+        "rouge_l": {
+          "value": 0.6666666666666667,
+          "detail": {}
+        },
+        "groundedness": {
+          "value": 1.0,
+          "detail": {
+            "unsupported": []
+          }
+        },
+        "citation_recall": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "recall_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "mrr": {
+          "value": 1.0,
+          "detail": {
+            "rank": 1
+          }
+        },
+        "ndcg_at_k@3": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 43.659988000001704,
+          "detail": {}
+        }
+      }
+    }
+  ]
+}

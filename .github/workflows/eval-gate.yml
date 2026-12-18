@@ -1,0 +1,42 @@
+# Dogfooding: this repository gates itself with its own GitHub Action (`uses: ./`),
+# exactly as a user repository would with `uses: nvikou/sigeval@v1`.
+name: Eval gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          config: examples/rag_demo/baseline.yaml
+          baseline: baselines/rag_demo.json
+
+  # Self-test: the action must report a failure on the known-bad candidate.
+  action-catches-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        uses: ./
+        with:
+          config: examples/rag_demo/candidate.yaml
+          baseline: baselines/rag_demo.json
+          policy: examples/rag_demo/baseline.yaml
+          comment: "false"
+          fail-on-regression: "false"
+          report-dir: selftest-report
+      - name: Expect the gate to fail
+        run: |
+          if [ "${{ steps.gate.outputs.passed }}" != "false" ]; then
+            echo "::error::the action did not catch the known regression"; exit 1
+          fi
+          echo "Regression caught as expected."

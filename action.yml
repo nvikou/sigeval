@@ -1,0 +1,119 @@
+name: "sigeval — statistical LLM eval gate"
+description: "Evaluate an LLM/RAG system on every PR and fail only on statistically significant regressions."
+author: "nvikou"
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  config:
+    description: "Experiment YAML (dataset, target, metrics, gate)."
+    required: true
+  baseline:
+    description: "Baseline run JSON to compare against (usually committed on main)."
+    required: true
+  policy:
+    description: "YAML holding the `gate:` section. Defaults to `config`."
+    required: false
+    default: ""
+  set:
+    description: "Config overrides, one `key=value` per line (e.g. target.params.top_k=3)."
+    required: false
+    default: ""
+  install:
+    description: "Extra pip arguments for your system's dependencies (e.g. `-r requirements.txt`)."
+    required: false
+    default: ""
+  python-version:
+    description: "Python version to use."
+    required: false
+    default: "3.12"
+  comment:
+    description: "Post the Markdown report as a sticky PR comment."
+    required: false
+    default: "true"
+  fail-on-regression:
+    description: "Fail the step when the gate fails."
+    required: false
+    default: "true"
+  report-dir:
+    description: "Where to write report.md, report.html and the candidate run."
+    required: false
+    default: "sigeval-report"
+
+outputs:
+  passed:
+    description: "'true' if the gate passed, 'false' otherwise."
+    value: ${{ steps.compare.outputs.passed }}
+  report-markdown:
+    description: "Path of the Markdown report."
+    value: ${{ inputs.report-dir }}/report.md
+  report-html:
+    description: "Path of the HTML report."
+    value: ${{ inputs.report-dir }}/report.html
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install sigeval (the exact version of this action)
+      shell: bash
+      env:
+        EXTRA: ${{ inputs.install }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        if [ -n "$EXTRA" ]; then python -m pip install --quiet $EXTRA; fi
+
+    - name: Evaluate the candidate
+      shell: bash
+      env:
+        CONFIG: ${{ inputs.config }}
+        OVERRIDES: ${{ inputs.set }}
+        OUT: ${{ inputs.report-dir }}
+      run: |
+        args=()
+        while IFS= read -r line; do
+          [ -n "${line// }" ] && args+=(--set "$line")
+        done <<< "$OVERRIDES"
+        sigeval run "$CONFIG" --name candidate --no-cache -o "$OUT/candidate.json" "${args[@]}"
+
+    - name: Compare with the baseline and gate
+      id: compare
+      shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline }}
+        POLICY: ${{ inputs.policy || inputs.config }}
+        OUT: ${{ inputs.report-dir }}
+      run: |
+        set +e
+        sigeval compare "$BASELINE" "$OUT/candidate.json" --policy "$POLICY" \
+          --md "$OUT/report.md" --html "$OUT/report.html"
+        code=$?
+        set -e
+        if [ "$code" -eq 0 ]; then echo "passed=true" >> "$GITHUB_OUTPUT";
+        elif [ "$code" -eq 1 ]; then echo "passed=false" >> "$GITHUB_OUTPUT";
+        else echo "::error::sigeval compare crashed (exit $code)"; exit "$code"; fi
+
+    - name: Upload the reports
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: sigeval-report
+        path: ${{ inputs.report-dir }}
+
+    - name: Comment on the PR
+      if: always() && inputs.comment == 'true' && github.event_name == 'pull_request'
+      uses: marocchino/sticky-pull-request-comment@v2
+      with:
+        header: sigeval
+        path: ${{ inputs.report-dir }}/report.md
+
+    - name: Enforce the gate
+      if: inputs.fail-on-regression == 'true' && steps.compare.outputs.passed != 'true'
+      shell: bash
+      run: |
+        echo "::error::sigeval gate failed: significant regression (see the report)."
+        exit 1
