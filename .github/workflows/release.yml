@@ -65,5 +65,6 @@ jobs:
       - name: Move the major version tag
         run: |
           major="${GITHUB_REF_NAME%%.*}"
+          if [ "$major" = "v0" ]; then major="v1"; fi
           git tag -f "$major" "$GITHUB_REF_NAME"
           git push -f origin "refs/tags/$major"
