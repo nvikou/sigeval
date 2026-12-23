@@ -4,13 +4,16 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sigeval"
-version = "0.1.0"
-description = "Statistically rigorous evaluation and CI regression gating for LLM and RAG systems."
+version = "0.2.0"
+description = "Statistically rigorous evaluation and CI regression gating for LLM and RAG systems, including promptfoo and DeepEval results."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "nvikou" }]
 requires-python = ">=3.10"
-keywords = ["llm", "rag", "evaluation", "llmops", "bootstrap", "ci"]
+keywords = [
+  "llm", "rag", "evaluation", "llmops", "bootstrap", "ci", "statistics",
+  "significance-testing", "promptfoo", "deepeval", "ragas",
+]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
@@ -43,6 +46,7 @@ sigeval = "sigeval.cli:app"
 Repository = "https://github.com/nvikou/sigeval"
 Documentation = "https://github.com/nvikou/sigeval/blob/main/docs/METHODOLOGY.md"
 Changelog = "https://github.com/nvikou/sigeval/blob/main/CHANGELOG.md"
+Quickstart = "https://colab.research.google.com/github/nvikou/sigeval/blob/main/examples/quickstart.ipynb"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sigeval"]
@@ -63,6 +67,7 @@ ignore = ["PLR0913", "PLR0917", "PLR2004", "PLR0911", "PLR0912", "PLR0915", "RUF
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["PLR2004", "PLC0415"]
+"examples/*.ipynb" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

@@ -40,3 +40,28 @@ jobs:
             echo "::error::the action did not catch the known regression"; exit 1
           fi
           echo "Regression caught as expected."
+
+  # Import mode: the candidate comes from promptfoo instead of `sigeval run`. The demo's
+  # "+3 points" pass rate is noise, but conciseness really regressed: the gate must fail.
+  action-imports-promptfoo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        uses: ./
+        with:
+          import: promptfoo
+          results: examples/promptfoo/results/candidate.json
+          import-args: --tag-field topic
+          baseline: baselines/promptfoo_demo.json
+          comment: "false"
+          fail-on-regression: "false"
+          report-dir: import-report
+      - name: Expect the gate to catch the conciseness regression
+        run: |
+          if [ "${{ steps.gate.outputs.passed }}" != "false" ]; then
+            echo "::error::the imported regression was not caught"; exit 1
+          fi
+          grep -q "fail \`conciseness\`" import-report/report.md
+          grep -q "Looks better, but is not significant" import-report/report.md
+          echo "Imported regression caught, noise flagged as noise."

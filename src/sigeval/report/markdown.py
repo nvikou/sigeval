@@ -17,8 +17,12 @@ ICON = {
 
 
 def fmt(x: float) -> str:
+    """3 decimals for scores, thousands separators for large values (ms), scientific
+    notation for tiny non-zero ones (per-call costs in USD)."""
     if math.isnan(x):
         return "–"
+    if x != 0 and abs(x) < 0.001:
+        return f"{x:.2e}"
     return f"{x:.3f}" if abs(x) < 100 else f"{x:,.0f}"
 
 
@@ -67,6 +71,22 @@ def _row(mc: MetricComparison, status: Status | None) -> str:
     )
 
 
+def unproven_gains(
+    cmp: Comparison, gate: GateResult, minimum: float = 0.01
+) -> list[MetricComparison]:
+    """Gated score metrics that improved by at least ``minimum`` without significance."""
+    checks = gate.by_metric()
+    return [
+        mc
+        for mc in cmp.metrics
+        if mc.bounded
+        and mc.improvement >= minimum
+        and mc.p_adjusted >= cmp.alpha
+        and mc.metric in checks
+        and checks[mc.metric].status is Status.PASS
+    ]
+
+
 def comparison_markdown(cmp: Comparison, gate: GateResult | None = None) -> str:
     checks = gate.by_metric() if gate else {}
     level = round((1 - cmp.alpha) * 100)
@@ -95,6 +115,14 @@ def comparison_markdown(cmp: Comparison, gate: GateResult | None = None) -> str:
         if notes:
             lines += ["", "**Why:**"]
             lines += [f"- {ICON[c.status]} `{c.metric}` — {c.message}" for c in notes]
+        noise = unproven_gains(cmp, gate)
+        if noise:
+            lines += ["", "**Looks better, but is not significant:**"]
+            lines += [
+                f"- ℹ️ `{mc.metric}` {fmt_signed(mc.diff)} — p_holm = {fmt_p(mc.p_adjusted)}; "
+                f"at n = {mc.n} only changes of about {fmt(mc.mde)} or more are detectable."
+                for mc in noise
+            ]
         extra = checks.get("target_errors")
         if extra:
             lines += ["", f"Target errors: {ICON[extra.status]} — {extra.message}"]

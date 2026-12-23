@@ -16,3 +16,5 @@ runs/
 reports/
 .env
 .ipynb_checkpoints/
+node_modules/
+.deepeval/

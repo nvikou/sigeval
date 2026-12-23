@@ -1,0 +1,24 @@
+# Two versions of a small Q&A assistant, evaluated on the same 60 questions.
+# Run each version on its own, as you would on `main` and on a pull request:
+#   npx promptfoo eval --filter-providers baseline  -o results/baseline.json
+#   npx promptfoo eval --filter-providers candidate -o results/candidate.json
+description: Q&A assistant, terse prompt vs friendly prompt
+prompts:
+  - "Answer in as few words as possible. Question: {{question}}"
+providers:
+  - id: file://provider.js
+    label: baseline
+    config: {variant: baseline}
+  - id: file://provider.js
+    label: candidate
+    config: {variant: candidate}
+defaultTest:
+  assert:
+    - type: javascript
+      metric: conciseness
+      value: |
+        const words = output.trim().split(/\s+/).length;
+        return words <= 4 ? 1 : Math.max(0, 1 - (words - 4) / 10);
+    - type: latency
+      threshold: 1000
+tests: file://tests.yaml

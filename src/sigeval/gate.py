@@ -10,6 +10,10 @@ A regression larger than the tolerance that is *not* significant is a ``warn``: 
 data cannot tell it apart from noise, and the report states the minimum detectable
 effect so the team knows whether to collect more cases. ``strict: true`` turns
 warnings into failures.
+
+When the policy names no metric, every *bounded* metric is gated with the default
+tolerance; unbounded ones (latency, cost) are reported but gated only when they have
+a rule, since a tolerance in score units means nothing in milliseconds.
 """
 
 from __future__ import annotations
@@ -109,7 +113,10 @@ def _check_metric(mc: MetricComparison, rule: MetricRule, policy: GatePolicy) ->
 
 def evaluate_gate(comparison: Comparison, policy: GatePolicy) -> GateResult:
     checks: list[Check] = []
-    gated = set(policy.metrics) or {m.metric for m in comparison.metrics}
+    # Without per-metric rules, gate the bounded metrics only: an absolute tolerance such
+    # as 0.02 is meaningful for a score in [0, 1], not for milliseconds or dollars.
+    # Latency and cost are still reported, and gated as soon as they get a rule.
+    gated = set(policy.metrics) or {m.metric for m in comparison.metrics if m.bounded}
     for mc in comparison.metrics:
         if mc.metric in gated:
             checks.append(_check_metric(mc, policy.metrics.get(mc.metric, MetricRule()), policy))

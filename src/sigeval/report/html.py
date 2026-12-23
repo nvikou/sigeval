@@ -6,7 +6,7 @@ from html import escape
 
 from sigeval.compare import Comparison, MetricComparison
 from sigeval.gate import GateResult, Status
-from sigeval.report.markdown import fmt, fmt_p, fmt_signed
+from sigeval.report.markdown import fmt, fmt_p, fmt_signed, unproven_gains
 
 _COLORS = {
     Status.PASS: "#2f9e44",
@@ -153,6 +153,15 @@ def comparison_html(cmp: Comparison, gate: GateResult | None, tolerance: float =
                 for k in bad
             )
             reasons = f"<h2>Why</h2><ul>{items}</ul>"
+        noise = unproven_gains(cmp, gate)
+        if noise:
+            items = "".join(
+                f'<li><span class="mono">{escape(m.metric)}</span> {fmt_signed(m.diff)} — '
+                f"p_holm = {fmt_p(m.p_adjusted)}; at n = {m.n} only changes of about "
+                f"{fmt(m.mde)} or more are detectable.</li>"
+                for m in noise
+            )
+            reasons += f"<h2>Looks better, but is not significant</h2><ul>{items}</ul>"
 
     tags = sorted({s.tag for m in cmp.metrics for s in m.slices})
     slice_html = ""

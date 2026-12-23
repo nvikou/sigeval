@@ -1,0 +1,616 @@
+- vars:
+    question: What is the capital of Australia?
+    answer: Canberra
+  metadata:
+    topic: geography
+    index: 0
+    wrong_answer: Sydney
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the capital of Canada?
+    answer: Ottawa
+  metadata:
+    topic: geography
+    index: 1
+    wrong_answer: Toronto
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the capital of Brazil?
+    answer: Brasília
+  metadata:
+    topic: geography
+    index: 2
+    wrong_answer: Rio de Janeiro
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the capital of Kenya?
+    answer: Nairobi
+  metadata:
+    topic: geography
+    index: 3
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the capital of Japan?
+    answer: Tokyo
+  metadata:
+    topic: geography
+    index: 4
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which river flows through Cairo?
+    answer: Nile
+  metadata:
+    topic: geography
+    index: 5
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the largest ocean on Earth?
+    answer: Pacific
+  metadata:
+    topic: geography
+    index: 6
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which country has the city of Marrakesh?
+    answer: Morocco
+  metadata:
+    topic: geography
+    index: 7
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the highest mountain above sea level?
+    answer: Everest
+  metadata:
+    topic: geography
+    index: 8
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which desert covers much of northern Africa?
+    answer: Sahara
+  metadata:
+    topic: geography
+    index: 9
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the capital of Benin?
+    answer: Porto-Novo
+  metadata:
+    topic: geography
+    index: 10
+    wrong_answer: Cotonou
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which sea lies between Europe and Africa?
+    answer: Mediterranean
+  metadata:
+    topic: geography
+    index: 11
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the chemical symbol for gold?
+    answer: Au
+  metadata:
+    topic: science
+    index: 12
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the chemical symbol for sodium?
+    answer: Na
+  metadata:
+    topic: science
+    index: 13
+    wrong_answer: S
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which planet is known as the Red Planet?
+    answer: Mars
+  metadata:
+    topic: science
+    index: 14
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What gas do plants absorb for photosynthesis?
+    answer: carbon dioxide
+  metadata:
+    topic: science
+    index: 15
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the hardest natural mineral?
+    answer: diamond
+  metadata:
+    topic: science
+    index: 16
+    wrong_answer: quartz
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which organ pumps blood through the body?
+    answer: heart
+  metadata:
+    topic: science
+    index: 17
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What particle carries a negative electric charge?
+    answer: electron
+  metadata:
+    topic: science
+    index: 18
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the boiling point of water at sea level in Celsius?
+    answer: '100'
+  metadata:
+    topic: science
+    index: 19
+    wrong_answer: '212'
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which planet is the largest in the solar system?
+    answer: Jupiter
+  metadata:
+    topic: science
+    index: 20
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the powerhouse of the cell?
+    answer: mitochondria
+  metadata:
+    topic: science
+    index: 21
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which vitamin does the skin produce in sunlight?
+    answer: vitamin D
+  metadata:
+    topic: science
+    index: 22
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What force keeps the planets in orbit around the Sun?
+    answer: gravity
+  metadata:
+    topic: science
+    index: 23
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who wrote 'Pride and Prejudice'?
+    answer: Austen
+  metadata:
+    topic: culture
+    index: 24
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who painted the Mona Lisa?
+    answer: Leonardo
+  metadata:
+    topic: culture
+    index: 25
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who wrote 'Things Fall Apart'?
+    answer: Achebe
+  metadata:
+    topic: culture
+    index: 26
+    wrong_answer: Soyinka
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who composed the Fifth Symphony that opens with four famous notes?
+    answer: Beethoven
+  metadata:
+    topic: culture
+    index: 27
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who wrote 'One Hundred Years of Solitude'?
+    answer: García Márquez
+  metadata:
+    topic: culture
+    index: 28
+    wrong_answer: Borges
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: In which city is the Louvre museum?
+    answer: Paris
+  metadata:
+    topic: culture
+    index: 29
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who wrote 'Hamlet'?
+    answer: Shakespeare
+  metadata:
+    topic: culture
+    index: 30
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who painted 'The Starry Night'?
+    answer: van Gogh
+  metadata:
+    topic: culture
+    index: 31
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which ancient wonder stood in Alexandria?
+    answer: lighthouse
+  metadata:
+    topic: culture
+    index: 32
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What language has the most native speakers?
+    answer: Mandarin
+  metadata:
+    topic: culture
+    index: 33
+    wrong_answer: English
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who wrote 'The Odyssey'?
+    answer: Homer
+  metadata:
+    topic: culture
+    index: 34
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who sculpted 'David' in Florence?
+    answer: Michelangelo
+  metadata:
+    topic: culture
+    index: 35
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is 12 multiplied by 12?
+    answer: '144'
+  metadata:
+    topic: math
+    index: 36
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the square root of 81?
+    answer: '9'
+  metadata:
+    topic: math
+    index: 37
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: How many degrees are in a right angle?
+    answer: '90'
+  metadata:
+    topic: math
+    index: 38
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is 15% of 200?
+    answer: '30'
+  metadata:
+    topic: math
+    index: 39
+    wrong_answer: '20'
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: How many sides does a hexagon have?
+    answer: '6'
+  metadata:
+    topic: math
+    index: 40
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the next prime number after 7?
+    answer: '11'
+  metadata:
+    topic: math
+    index: 41
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is 2 to the power of 10?
+    answer: '1024'
+  metadata:
+    topic: math
+    index: 42
+    wrong_answer: '1000'
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: How many minutes are in three hours?
+    answer: '180'
+  metadata:
+    topic: math
+    index: 43
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the sum of the interior angles of a triangle in degrees?
+    answer: '180'
+  metadata:
+    topic: math
+    index: 44
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is 7 times 8?
+    answer: '56'
+  metadata:
+    topic: math
+    index: 45
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What does CPU stand for?
+    answer: central processing unit
+  metadata:
+    topic: technology
+    index: 46
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What does HTTP stand for?
+    answer: hypertext transfer protocol
+  metadata:
+    topic: technology
+    index: 47
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who created the Python programming language?
+    answer: van Rossum
+  metadata:
+    topic: technology
+    index: 48
+    wrong_answer: Dennis Ritchie
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What does RAM stand for?
+    answer: random access memory
+  metadata:
+    topic: technology
+    index: 49
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which protocol assigns IP addresses automatically on a network?
+    answer: DHCP
+  metadata:
+    topic: technology
+    index: 50
+    wrong_answer: DNS
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What is the binary representation of the number 5?
+    answer: '101'
+  metadata:
+    topic: technology
+    index: 51
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What does SQL stand for?
+    answer: structured query language
+  metadata:
+    topic: technology
+    index: 52
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which data structure works first-in, first-out?
+    answer: queue
+  metadata:
+    topic: technology
+    index: 53
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: What does GPU stand for?
+    answer: graphics processing unit
+  metadata:
+    topic: technology
+    index: 54
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which port does HTTPS use by default?
+    answer: '443'
+  metadata:
+    topic: technology
+    index: 55
+    wrong_answer: '80'
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who was the first person to walk on the Moon?
+    answer: Armstrong
+  metadata:
+    topic: history
+    index: 56
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: In which year did the Berlin Wall fall?
+    answer: '1989'
+  metadata:
+    topic: history
+    index: 57
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Which empire built Machu Picchu?
+    answer: Inca
+  metadata:
+    topic: history
+    index: 58
+    wrong_answer: Aztec
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness
+- vars:
+    question: Who was the first president of the United States?
+    answer: Washington
+  metadata:
+    topic: history
+    index: 59
+  assert:
+  - type: icontains
+    value: '{{answer}}'
+    metric: correctness

@@ -11,6 +11,8 @@ flowchart LR
     K[(SQLite cache)] <--> R
     M --> R
     R --> RUN[RunResult JSON<br/>per-case scores + metadata]
+    X[promptfoo · DeepEval · CSV/JSONL] --> IMP[importers<br/>build_run]
+    IMP --> RUN
     B[baseline RunResult] --> CMP[compare<br/>paired stats]
     RUN --> CMP
     CMP --> G[Gate policy]
@@ -51,6 +53,16 @@ Only the parameters listed in `id_params` and explicitly set by the user become 
 and `{"name": ..., "id": "my_id"}` overrides it. This keeps gate configs readable and lets
 the same metric appear more than once with different settings (for example two judge rubrics).
 
+### Importers produce ordinary runs
+
+`sigeval import` does not add a second code path to the statistics: each importer only parses
+its tool's file into neutral `ExternalSystem` / `ExternalCase` objects, and one function,
+`importers.base.build_run`, turns them into a regular `RunResult`. That function owns the rules
+that make two imported runs comparable — content-based case ids (so reordered tests still pair
+up), errors excluded instead of scored as zero, and metric direction and bounds stored in
+`metric_info` — so `compare`, the gate and the reports work unchanged, and a new importer is a
+parser of a few dozen lines.
+
 ## Extension points
 
 | To add… | Subclass / call | Notes |
@@ -58,4 +70,5 @@ the same metric appear more than once with different settings (for example two j
 | a metric | `sigeval.metrics.Metric` + `@register` | async `score()`; return `None` when undefined |
 | a target | `sigeval.targets.Target` | include every output-affecting setting in `config` |
 | a target kind in YAML | `sigeval.targets._KINDS` | one line |
+| an importer | a `read(path, options) -> list[ExternalSystem]` function in `sigeval.importers.FORMATS` | `build_run` applies case ids, error handling and metric metadata |
 | a report format | consume `Comparison` + `GateResult` | both are plain dataclasses |

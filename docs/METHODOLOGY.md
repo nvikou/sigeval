@@ -106,6 +106,15 @@ can be statistically significant and still irrelevant. The gate also fails when 
 candidate's error rate exceeds `max_error_rate`. `strict: true` treats warnings as failures, for
 release branches.
 
+**Which metrics are gated.** The metrics listed under `gate.metrics`; when none is listed, every
+*bounded* metric (scores in $[0, 1]$) with the default tolerance. Unbounded metrics such as
+latency or cost are reported but need an explicit rule, because a tolerance expressed in score
+units has no meaning in milliseconds or dollars.
+
+The report also lists improvements larger than 0.01 that are **not** significant, with the
+minimum detectable effect: a "+3 points" headline that the data cannot support is as
+misleading as an unproven regression.
+
 ## 7. Power: what a "warn" means
 
 A non-significant drop from a small eval set is weak evidence that nothing changed. For every

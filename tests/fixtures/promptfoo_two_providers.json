@@ -1,0 +1,1442 @@
+{
+  "evalId": "eval-qBD-2026-12-23T12:55:36",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-23T12:55:36.331Z",
+    "prompts": [
+      {
+        "id": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "raw": "Question: {{question}} Answer: {{answer}}",
+        "label": "Question: {{question}} Answer: {{answer}}",
+        "provider": "baseline",
+        "metrics": {
+          "score": 2.2333333333333334,
+          "testPassCount": 1,
+          "testFailCount": 2,
+          "testErrorCount": 1,
+          "testCacheHitCount": 0,
+          "assertPassCount": 7,
+          "assertFailCount": 2,
+          "totalLatencyMs": 17,
+          "tokenUsage": {
+            "prompt": 60,
+            "completion": 30,
+            "cached": 0,
+            "total": 90,
+            "numRequests": 4,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "correctness": 0,
+            "brevity": 2.7
+          },
+          "namedScoresCount": {
+            "correctness": 2,
+            "brevity": 3
+          },
+          "namedScoreWeights": {
+            "correctness": 2,
+            "brevity": 3
+          },
+          "cost": 0.0012000000000000001
+        }
+      },
+      {
+        "id": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "raw": "Question: {{question}} Answer: {{answer}}",
+        "label": "Question: {{question}} Answer: {{answer}}",
+        "provider": "candidate",
+        "metrics": {
+          "score": 1.9833333333333334,
+          "testPassCount": 1,
+          "testFailCount": 2,
+          "testErrorCount": 1,
+          "testCacheHitCount": 0,
+          "assertPassCount": 7,
+          "assertFailCount": 2,
+          "totalLatencyMs": 15,
+          "tokenUsage": {
+            "prompt": 60,
+            "completion": 30,
+            "cached": 0,
+            "total": 90,
+            "numRequests": 4,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "correctness": 1,
+            "brevity": 1.95
+          },
+          "namedScoresCount": {
+            "correctness": 2,
+            "brevity": 3
+          },
+          "namedScoreWeights": {
+            "correctness": 2,
+            "brevity": 3
+          },
+          "cost": 0.0012000000000000001
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.0004,
+        "error": "Expected output to contain \"paris\"",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.6666666666666666,
+          "reason": "Expected output to contain \"paris\"",
+          "namedScores": {
+            "correctness": 0,
+            "brevity": 1
+          },
+          "namedScoreWeights": {
+            "correctness": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"paris\"",
+              "assertion": {
+                "type": "icontains",
+                "value": "paris",
+                "metric": "correctness"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 80 ? 1 : 0.5",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "5d2277f5-f7cd-489e-a3a9-b6fded75dfe5",
+        "latencyMs": 5,
+        "namedScores": {
+          "correctness": 0,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Question: What is the capital of France? Answer: Paris",
+          "label": "Question: {{question}} Answer: {{answer}}",
+          "config": {}
+        },
+        "promptId": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.js",
+          "label": "baseline"
+        },
+        "response": {
+          "output": "Question: What is the capital of France?",
+          "tokenUsage": {
+            "prompt": 20,
+            "completion": 10,
+            "cached": 0,
+            "total": 30,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0004
+        },
+        "score": 0.6666666666666666,
+        "success": false,
+        "testCase": {
+          "description": "capital of France",
+          "vars": {
+            "question": "What is the capital of France?",
+            "answer": "Paris"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "icontains",
+              "value": "paris",
+              "metric": "correctness"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 80 ? 1 : 0.5",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 20,
+          "completion": 10,
+          "cached": 0,
+          "total": 30,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What is the capital of France?",
+          "answer": "Paris"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0.0004,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "correctness": 1,
+            "brevity": 1
+          },
+          "namedScoreWeights": {
+            "correctness": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "paris",
+                "metric": "correctness"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 80 ? 1 : 0.5",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "bed69a93-ed48-407b-883e-5de8c7693b07",
+        "latencyMs": 4,
+        "namedScores": {
+          "correctness": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Question: What is the capital of France? Answer: Paris",
+          "label": "Question: {{question}} Answer: {{answer}}",
+          "config": {}
+        },
+        "promptId": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.js",
+          "label": "candidate"
+        },
+        "response": {
+          "output": "QUESTION: WHAT IS THE CAPITAL OF FRANCE? ANSWER: PARIS",
+          "tokenUsage": {
+            "prompt": 20,
+            "completion": 10,
+            "cached": 0,
+            "total": 30,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0004
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "capital of France",
+          "vars": {
+            "question": "What is the capital of France?",
+            "answer": "Paris"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "icontains",
+              "value": "paris",
+              "metric": "correctness"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 80 ? 1 : 0.5",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 20,
+          "completion": 10,
+          "cached": 0,
+          "total": 30,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What is the capital of France?",
+          "answer": "Paris"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0004,
+        "error": "Expected output to contain \"Shakespeare\"",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.6666666666666666,
+          "reason": "Expected output to contain \"Shakespeare\"",
+          "namedScores": {
+            "correctness": 0,
+            "brevity": 1
+          },
+          "namedScoreWeights": {
+            "correctness": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Shakespeare\"",
+              "assertion": {
+                "type": "contains",
+                "value": "Shakespeare",
+                "metric": "correctness"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 40 ? 1 : 0.25",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "a3cc40c2-bdba-45c1-9060-413fe98ea7df",
+        "latencyMs": 3,
+        "namedScores": {
+          "correctness": 0,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Question: Who wrote Hamlet? Answer: Shakespeare",
+          "label": "Question: {{question}} Answer: {{answer}}",
+          "config": {}
+        },
+        "promptId": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.js",
+          "label": "baseline"
+        },
+        "response": {
+          "output": "Question: Who wrote Hamlet?",
+          "tokenUsage": {
+            "prompt": 20,
+            "completion": 10,
+            "cached": 0,
+            "total": 30,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0004
+        },
+        "score": 0.6666666666666666,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "question": "Who wrote Hamlet?",
+            "answer": "Shakespeare"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "contains",
+              "value": "Shakespeare",
+              "metric": "correctness"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 40 ? 1 : 0.25",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 20,
+          "completion": 10,
+          "cached": 0,
+          "total": 30,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Who wrote Hamlet?",
+          "answer": "Shakespeare"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0.0004,
+        "error": "Expected output to contain \"Shakespeare\"",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.4166666666666667,
+          "reason": "Expected output to contain \"Shakespeare\"",
+          "namedScores": {
+            "correctness": 0,
+            "brevity": 0.25
+          },
+          "namedScoreWeights": {
+            "correctness": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Shakespeare\"",
+              "assertion": {
+                "type": "contains",
+                "value": "Shakespeare",
+                "metric": "correctness"
+              }
+            },
+            {
+              "pass": true,
+              "score": 0.25,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 40 ? 1 : 0.25",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "99a16d1d-cc97-40e3-b2b4-bc396eede280",
+        "latencyMs": 3,
+        "namedScores": {
+          "correctness": 0,
+          "brevity": 0.25
+        },
+        "prompt": {
+          "raw": "Question: Who wrote Hamlet? Answer: Shakespeare",
+          "label": "Question: {{question}} Answer: {{answer}}",
+          "config": {}
+        },
+        "promptId": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.js",
+          "label": "candidate"
+        },
+        "response": {
+          "output": "QUESTION: WHO WROTE HAMLET? ANSWER: SHAKESPEARE",
+          "tokenUsage": {
+            "prompt": 20,
+            "completion": 10,
+            "cached": 0,
+            "total": 30,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0004
+        },
+        "score": 0.4166666666666667,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "question": "Who wrote Hamlet?",
+            "answer": "Shakespeare"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "contains",
+              "value": "Shakespeare",
+              "metric": "correctness"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 40 ? 1 : 0.25",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 20,
+          "completion": 10,
+          "cached": 0,
+          "total": 30,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Who wrote Hamlet?",
+          "answer": "Shakespeare"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "upstream 500: model overloaded",
+        "gradingResult": null,
+        "id": "a74bef8c-0f90-4d1c-ae38-6b6793f1b422",
+        "latencyMs": 5,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Question: Explode please BOOM Answer: none",
+          "label": "Question: {{question}} Answer: {{answer}}",
+          "config": {}
+        },
+        "promptId": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.js",
+          "label": "baseline"
+        },
+        "response": {
+          "error": "upstream 500: model overloaded"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "question": "Explode please BOOM",
+            "answer": "none"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "contains",
+              "value": "none",
+              "metric": "correctness"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Explode please BOOM",
+          "answer": "none"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "upstream 500: model overloaded",
+        "gradingResult": null,
+        "id": "9f380db3-a1d0-49bc-9801-a01861cadd5e",
+        "latencyMs": 5,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Question: Explode please BOOM Answer: none",
+          "label": "Question: {{question}} Answer: {{answer}}",
+          "config": {}
+        },
+        "promptId": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.js",
+          "label": "candidate"
+        },
+        "response": {
+          "error": "upstream 500: model overloaded"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "question": "Explode please BOOM",
+            "answer": "none"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "contains",
+              "value": "none",
+              "metric": "correctness"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Explode please BOOM",
+          "answer": "none"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0.0004,
+        "error": "Expected output \"QUESTION: WHAT IS 2+2? ANSWER: 4\" to equal \"Question: What is 2+2?\"",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5666666666666667,
+          "reason": "Expected output \"QUESTION: WHAT IS 2+2? ANSWER: 4\" to equal \"Question: What is 2+2?\"",
+          "namedScores": {
+            "brevity": 0.7
+          },
+          "namedScoreWeights": {
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output \"QUESTION: WHAT IS 2+2? ANSWER: 4\" to equal \"Question: What is 2+2?\"",
+              "assertion": {
+                "type": "equals",
+                "value": "Question: What is 2+2?"
+              }
+            },
+            {
+              "pass": true,
+              "score": 0.7,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "0.7",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "0eb89801-dc00-468b-9ed3-e4082d485866",
+        "latencyMs": 3,
+        "namedScores": {
+          "brevity": 0.7
+        },
+        "prompt": {
+          "raw": "Question: What is 2+2? Answer: 4",
+          "label": "Question: {{question}} Answer: {{answer}}",
+          "config": {}
+        },
+        "promptId": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.js",
+          "label": "candidate"
+        },
+        "response": {
+          "output": "QUESTION: WHAT IS 2+2? ANSWER: 4",
+          "tokenUsage": {
+            "prompt": 20,
+            "completion": 10,
+            "cached": 0,
+            "total": 30,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0004
+        },
+        "score": 0.5666666666666667,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "question": "What is 2+2?",
+            "answer": "4"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "equals",
+              "value": "Question: What is 2+2?"
+            },
+            {
+              "type": "javascript",
+              "value": "0.7",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 20,
+          "completion": 10,
+          "cached": 0,
+          "total": 30,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What is 2+2?",
+          "answer": "4"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0.0004,
+        "gradingResult": {
+          "pass": true,
+          "score": 0.9,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "brevity": 0.7
+          },
+          "namedScoreWeights": {
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "equals",
+                "value": "Question: What is 2+2?"
+              }
+            },
+            {
+              "pass": true,
+              "score": 0.7,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "0.7",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "34fc9b8c-6f38-4fbe-ae65-365901ec7839",
+        "latencyMs": 4,
+        "namedScores": {
+          "brevity": 0.7
+        },
+        "prompt": {
+          "raw": "Question: What is 2+2? Answer: 4",
+          "label": "Question: {{question}} Answer: {{answer}}",
+          "config": {}
+        },
+        "promptId": "263dac1ae313ae7091dfe8763f35cf2f3f756209eda8fc84c3a87642984967a1",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.js",
+          "label": "baseline"
+        },
+        "response": {
+          "output": "Question: What is 2+2?",
+          "tokenUsage": {
+            "prompt": 20,
+            "completion": 10,
+            "cached": 0,
+            "total": 30,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0004
+        },
+        "score": 0.9,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "What is 2+2?",
+            "answer": "4"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "equals",
+              "value": "Question: What is 2+2?"
+            },
+            {
+              "type": "javascript",
+              "value": "0.7",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 20,
+          "completion": 10,
+          "cached": 0,
+          "total": 30,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What is 2+2?",
+          "answer": "4"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 2,
+      "failures": 4,
+      "errors": 2,
+      "tokenUsage": {
+        "prompt": 120,
+        "completion": 60,
+        "cached": 0,
+        "total": 180,
+        "numRequests": 8,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 81,
+      "evaluationDurationMs": 81
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "sigeval fixture",
+    "prompts": [
+      "Question: {{question}} Answer: {{answer}}"
+    ],
+    "providers": [
+      {
+        "id": "file://provider.js",
+        "label": "baseline"
+      },
+      {
+        "id": "file://provider.js",
+        "label": "candidate",
+        "config": {
+          "upper": true
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "capital of France",
+        "vars": {
+          "question": "What is the capital of France?",
+          "answer": "Paris"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "paris",
+            "metric": "correctness"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 80 ? 1 : 0.5",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "question": "Who wrote Hamlet?",
+          "answer": "Shakespeare"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "Shakespeare",
+            "metric": "correctness"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 40 ? 1 : 0.25",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "question": "Explode please BOOM",
+          "answer": "none"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "none",
+            "metric": "correctness"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "question": "What is 2+2?",
+          "answer": "4"
+        },
+        "assert": [
+          {
+            "type": "equals",
+            "value": "Question: What is 2+2?"
+          },
+          {
+            "type": "javascript",
+            "value": "0.7",
+            "metric": "brevity"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "sharing": false,
+    "outputPath": [
+      "results.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "assert": [
+        {
+          "type": "latency",
+          "threshold": 5000
+        }
+      ],
+      "vars": {},
+      "options": {},
+      "metadata": {}
+    },
+    "basePath": "."
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "exportedAt": "2026-12-23T12:55:36.483Z",
+    "evaluationCreatedAt": "2026-12-23T12:55:36.331Z"
+  },
+  "vars": [
+    "question",
+    "answer"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": false,
+    "repeat": 1,
+    "maxConcurrency": 4,
+    "cache": false,
+    "providerSelectorMode": "runtime-first"
+  }
+}

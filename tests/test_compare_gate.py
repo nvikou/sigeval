@@ -144,3 +144,26 @@ def test_html_escapes_user_content(make_run: MakeRun) -> None:
     run = make_run({"<script>": [1.0, 0.0, 1.0]})
     html = comparison_html(compare(run, run), None)
     assert "<script>" not in html.split("<style>")[1]
+
+
+def test_unbounded_metrics_are_gated_only_with_a_rule(make_run: MakeRun) -> None:
+    info = {"latency_ms": {"higher_is_better": False, "bounded": False}}
+    base = make_run(
+        {"acc": [0.5] * 30, "latency_ms": [100.0 + i % 3 for i in range(30)]}, info=info
+    )
+    cand = make_run(
+        {"acc": [0.5] * 30, "latency_ms": [180.0 + i % 3 for i in range(30)]}, info=info
+    )
+    cmp = compare(base, cand)
+    assert "latency_ms" not in evaluate_gate(cmp, GatePolicy()).by_metric()
+    ruled = GatePolicy.from_dict({"metrics": {"acc": {}, "latency_ms": {"max_regression": 50}}})
+    assert evaluate_gate(cmp, ruled).by_metric()["latency_ms"].status is Status.FAIL
+
+
+def test_tiny_values_are_readable() -> None:
+    from sigeval.report.markdown import fmt, fmt_signed
+
+    assert fmt(4.2e-06) == "4.20e-06"
+    assert fmt_signed(3e-06) == "+3.00e-06"
+    assert fmt(0.0) == "0.000"
+    assert fmt(1234.5) == "1,234"

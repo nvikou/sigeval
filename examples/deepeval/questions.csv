@@ -1,0 +1,61 @@
+question,answer,topic,wrong_answer
+What is the capital of Australia?,Canberra,geography,Sydney
+What is the capital of Canada?,Ottawa,geography,Toronto
+What is the capital of Brazil?,Brasília,geography,Rio de Janeiro
+What is the capital of Kenya?,Nairobi,geography,
+What is the capital of Japan?,Tokyo,geography,
+Which river flows through Cairo?,Nile,geography,
+What is the largest ocean on Earth?,Pacific,geography,
+Which country has the city of Marrakesh?,Morocco,geography,
+What is the highest mountain above sea level?,Everest,geography,
+Which desert covers much of northern Africa?,Sahara,geography,
+What is the capital of Benin?,Porto-Novo,geography,Cotonou
+Which sea lies between Europe and Africa?,Mediterranean,geography,
+What is the chemical symbol for gold?,Au,science,
+What is the chemical symbol for sodium?,Na,science,S
+Which planet is known as the Red Planet?,Mars,science,
+What gas do plants absorb for photosynthesis?,carbon dioxide,science,
+What is the hardest natural mineral?,diamond,science,quartz
+Which organ pumps blood through the body?,heart,science,
+What particle carries a negative electric charge?,electron,science,
+What is the boiling point of water at sea level in Celsius?,100,science,212
+Which planet is the largest in the solar system?,Jupiter,science,
+What is the powerhouse of the cell?,mitochondria,science,
+Which vitamin does the skin produce in sunlight?,vitamin D,science,
+What force keeps the planets in orbit around the Sun?,gravity,science,
+Who wrote 'Pride and Prejudice'?,Austen,culture,
+Who painted the Mona Lisa?,Leonardo,culture,
+Who wrote 'Things Fall Apart'?,Achebe,culture,Soyinka
+Who composed the Fifth Symphony that opens with four famous notes?,Beethoven,culture,
+Who wrote 'One Hundred Years of Solitude'?,García Márquez,culture,Borges
+In which city is the Louvre museum?,Paris,culture,
+Who wrote 'Hamlet'?,Shakespeare,culture,
+Who painted 'The Starry Night'?,van Gogh,culture,
+Which ancient wonder stood in Alexandria?,lighthouse,culture,
+What language has the most native speakers?,Mandarin,culture,English
+Who wrote 'The Odyssey'?,Homer,culture,
+Who sculpted 'David' in Florence?,Michelangelo,culture,
+What is 12 multiplied by 12?,144,math,
+What is the square root of 81?,9,math,
+How many degrees are in a right angle?,90,math,
+What is 15% of 200?,30,math,20
+How many sides does a hexagon have?,6,math,
+What is the next prime number after 7?,11,math,
+What is 2 to the power of 10?,1024,math,1000
+How many minutes are in three hours?,180,math,
+What is the sum of the interior angles of a triangle in degrees?,180,math,
+What is 7 times 8?,56,math,
+What does CPU stand for?,central processing unit,technology,
+What does HTTP stand for?,hypertext transfer protocol,technology,
+Who created the Python programming language?,van Rossum,technology,Dennis Ritchie
+What does RAM stand for?,random access memory,technology,
+Which protocol assigns IP addresses automatically on a network?,DHCP,technology,DNS
+What is the binary representation of the number 5?,101,technology,
+What does SQL stand for?,structured query language,technology,
+"Which data structure works first-in, first-out?",queue,technology,
+What does GPU stand for?,graphics processing unit,technology,
+Which port does HTTPS use by default?,443,technology,80
+Who was the first person to walk on the Moon?,Armstrong,history,
+In which year did the Berlin Wall fall?,1989,history,
+Which empire built Machu Picchu?,Inca,history,Aztec
+Who was the first president of the United States?,Washington,history,

@@ -1,5 +1,5 @@
 name: "sigeval — statistical LLM eval gate"
-description: "Evaluate an LLM/RAG system on every PR and fail only on statistically significant regressions."
+description: "Fail PRs only on statistically significant LLM/RAG eval regressions. Run evals or import promptfoo / DeepEval results."
 author: "nvikou"
 branding:
   icon: "check-circle"
@@ -7,13 +7,30 @@ branding:
 
 inputs:
   config:
-    description: "Experiment YAML (dataset, target, metrics, gate)."
-    required: true
+    description: "Experiment YAML (dataset, target, metrics, gate). Not needed with `import` or `candidate`."
+    required: false
+    default: ""
+  import:
+    description: "Import the candidate from another tool instead of running it: promptfoo, deepeval or table."
+    required: false
+    default: ""
+  results:
+    description: "With `import`: the tool's results file (e.g. the output of `promptfoo eval -o results.json`)."
+    required: false
+    default: ""
+  import-args:
+    description: "With `import`: extra `sigeval import` options, e.g. `--system candidate --tag-field topic`."
+    required: false
+    default: ""
+  candidate:
+    description: "An existing candidate run JSON (skips evaluation)."
+    required: false
+    default: ""
   baseline:
     description: "Baseline run JSON to compare against (usually committed on main)."
     required: true
   policy:
-    description: "YAML holding the `gate:` section. Defaults to `config`."
+    description: "YAML holding the `gate:` section. Defaults to `config`, else to the built-in policy."
     required: false
     default: ""
   set:
@@ -67,18 +84,33 @@ runs:
         python -m pip install --quiet "${{ github.action_path }}"
         if [ -n "$EXTRA" ]; then python -m pip install --quiet $EXTRA; fi
 
-    - name: Evaluate the candidate
+    - name: Evaluate or import the candidate
       shell: bash
       env:
         CONFIG: ${{ inputs.config }}
         OVERRIDES: ${{ inputs.set }}
+        FORMAT: ${{ inputs.import }}
+        RESULTS: ${{ inputs.results }}
+        IMPORT_ARGS: ${{ inputs.import-args }}
+        CANDIDATE: ${{ inputs.candidate }}
         OUT: ${{ inputs.report-dir }}
       run: |
-        args=()
-        while IFS= read -r line; do
-          [ -n "${line// }" ] && args+=(--set "$line")
-        done <<< "$OVERRIDES"
-        sigeval run "$CONFIG" --name candidate --no-cache -o "$OUT/candidate.json" "${args[@]}"
+        mkdir -p "$OUT"
+        if [ -n "$CANDIDATE" ]; then
+          cp "$CANDIDATE" "$OUT/candidate.json"
+        elif [ -n "$FORMAT" ]; then
+          if [ -z "$RESULTS" ]; then echo "::error::'import' needs 'results'"; exit 2; fi
+          read -r -a extra <<< "$IMPORT_ARGS"
+          sigeval import "$FORMAT" "$RESULTS" --name candidate -o "$OUT/candidate.json" "${extra[@]}"
+        elif [ -n "$CONFIG" ]; then
+          args=()
+          while IFS= read -r line; do
+            [ -n "${line// }" ] && args+=(--set "$line")
+          done <<< "$OVERRIDES"
+          sigeval run "$CONFIG" --name candidate --no-cache -o "$OUT/candidate.json" "${args[@]}"
+        else
+          echo "::error::set one of 'config', 'import' (with 'results') or 'candidate'"; exit 2
+        fi
 
     - name: Compare with the baseline and gate
       id: compare
@@ -88,8 +120,10 @@ runs:
         POLICY: ${{ inputs.policy || inputs.config }}
         OUT: ${{ inputs.report-dir }}
       run: |
+        policy=()
+        if [ -n "$POLICY" ]; then policy=(--policy "$POLICY"); fi
         set +e
-        sigeval compare "$BASELINE" "$OUT/candidate.json" --policy "$POLICY" \
+        sigeval compare "$BASELINE" "$OUT/candidate.json" "${policy[@]}" \
           --md "$OUT/report.md" --html "$OUT/report.html"
         code=$?
         set -e

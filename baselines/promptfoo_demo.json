@@ -1,0 +1,3128 @@
+{
+  "metadata": {
+    "run_id": "de17d663d4b0",
+    "name": "main",
+    "created_at": "2026-12-23T12:59:53.318000Z",
+    "sigeval_version": "0.2.0",
+    "dataset_path": "examples/promptfoo/results/baseline.json",
+    "dataset_hash": "1d89a90b56d60cd7",
+    "target": {
+      "kind": "import:promptfoo",
+      "provider": "file://provider.js",
+      "label": "baseline",
+      "prompt": "Answer in as few words as possible. Question: {{question}}",
+      "eval_id": "eval-EyI-2026-12-23T12:59:53"
+    },
+    "target_fingerprint": "75cbad20b08c436b",
+    "metrics": [
+      "pass_rate",
+      "score",
+      "correctness",
+      "conciseness",
+      "latency_ms",
+      "cost_usd"
+    ],
+    "metric_info": {
+      "pass_rate": {
+        "name": "Pass rate (promptfoo)",
+        "higher_is_better": true,
+        "bounded": true,
+        "source": "promptfoo"
+      },
+      "score": {
+        "name": "Score (promptfoo)",
+        "higher_is_better": true,
+        "bounded": true,
+        "source": "promptfoo"
+      },
+      "correctness": {
+        "name": "correctness",
+        "higher_is_better": true,
+        "bounded": true,
+        "source": "promptfoo"
+      },
+      "conciseness": {
+        "name": "conciseness",
+        "higher_is_better": true,
+        "bounded": true,
+        "source": "promptfoo"
+      },
+      "latency_ms": {
+        "name": "Latency (ms)",
+        "higher_is_better": false,
+        "bounded": false,
+        "source": "promptfoo"
+      },
+      "cost_usd": {
+        "name": "Cost (USD)",
+        "higher_is_better": false,
+        "bounded": false,
+        "source": "promptfoo"
+      }
+    },
+    "git_sha": "20536b3",
+    "seed": 0
+  },
+  "results": [
+    {
+      "case_id": "what-is-the-capital-of-australia-5eb412",
+      "question": "What is the capital of Australia?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Sydney.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 321.0,
+        "usage": {
+          "prompt_tokens": 20,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.2000000000000004e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "32cfb7e2-4300-4389-9e2b-56c11d9d69ef",
+          "testIdx": 0,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 321.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.2000000000000004e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-capital-of-canada-8c1221",
+      "question": "What is the capital of Canada?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Toronto.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 342.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.05e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "859cb241-62c4-4a78-b57a-d8cfa449570e",
+          "testIdx": 1,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 342.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.05e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-capital-of-brazil-803a92",
+      "question": "What is the capital of Brazil?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Rio de Janeiro.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 301.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 4
+        },
+        "cost_usd": 5.25e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "79158bee-fe7f-453f-b8ff-68a9b6322b96",
+          "testIdx": 2,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 301.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.25e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-capital-of-kenya-28b0fc",
+      "question": "What is the capital of Kenya?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Nairobi.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 272.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.05e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "c9622203-d220-4b38-aa23-e1813675a8cf",
+          "testIdx": 3,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 272.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.05e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-capital-of-japan-98053c",
+      "question": "What is the capital of Japan?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Tokyo.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 306.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.05e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "4f2a3642-08f5-40b2-8c75-a88c37ac9a6a",
+          "testIdx": 4,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 306.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.05e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-river-flows-through-cairo-0057cb",
+      "question": "Which river flows through Cairo?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Nile.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 255.0,
+        "usage": {
+          "prompt_tokens": 20,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.2000000000000004e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "fffb8ccc-b496-4912-a684-c7bd00573ba4",
+          "testIdx": 5,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 255.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.2000000000000004e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-largest-ocean-on-134ff9",
+      "question": "What is the largest ocean on Earth?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Pacific.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 258.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.35e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "bfe69a4f-0a34-4060-897d-33ef39965931",
+          "testIdx": 6,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 258.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.35e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-country-has-the-city-of-b8ac02",
+      "question": "Which country has the city of Marrakesh?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Morocco.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 332.0,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.5e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "7319c84e-cd8d-46fa-8d03-dd6ef2e088fd",
+          "testIdx": 7,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 332.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.5e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-highest-mountain-adc2dd",
+      "question": "What is the highest mountain above sea level?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Everest.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 273.0,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.6499999999999995e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "e1bfb8e1-bba4-4dbf-878f-9144c3592c55",
+          "testIdx": 8,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 273.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.6499999999999995e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-desert-covers-much-of-8b45d8",
+      "question": "Which desert covers much of northern Africa?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Sahara.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 338.0,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.6499999999999995e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "962c9308-0326-40c4-b342-981cedcf060d",
+          "testIdx": 9,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 338.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.6499999999999995e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-capital-of-benin-9f0206",
+      "question": "What is the capital of Benin?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Cotonou.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 344.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.05e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "35b8e665-004d-46db-b83c-b98943a0fcc1",
+          "testIdx": 10,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 344.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.05e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-sea-lies-between-europe-a33b19",
+      "question": "Which sea lies between Europe and Africa?",
+      "tags": [
+        "geography"
+      ],
+      "prediction": {
+        "answer": "Mediterranean.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 306.0,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 4
+        },
+        "cost_usd": 5.7e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "2ddd41ba-24ce-4f64-bee3-2c85855b2ad1",
+          "testIdx": 11,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 306.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.7e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-chemical-symbol-for-7c2c97",
+      "question": "What is the chemical symbol for gold?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "Au.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 314.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.75e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "b49ea7dc-bd10-40d8-8955-a12afc207463",
+          "testIdx": 12,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 314.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.75e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-chemical-symbol-for-43fa69",
+      "question": "What is the chemical symbol for sodium?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "Na.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 262.0,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.9e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "91a6d279-6347-4ef8-af5b-f1810bb7539c",
+          "testIdx": 13,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 262.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.9e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-planet-is-known-as-the-dff649",
+      "question": "Which planet is known as the Red Planet?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "Mars.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 310.0,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.5e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "a6174eb6-8455-4334-be03-0ab201cf01f3",
+          "testIdx": 14,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 310.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.5e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-gas-do-plants-absorb-for-61c41a",
+      "question": "What gas do plants absorb for photosynthesis?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "carbon dioxide.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 303.0,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 4
+        },
+        "cost_usd": 5.85e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "eb0bafe6-674c-4857-a373-536cc2e6f973",
+          "testIdx": 15,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 303.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.85e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-hardest-natural-0ffdb6",
+      "question": "What is the hardest natural mineral?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "quartz.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 279.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.35e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "6f1a1a65-6ddf-4f7a-b8ee-58eb08766a17",
+          "testIdx": 16,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 279.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.35e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-organ-pumps-blood-through-311010",
+      "question": "Which organ pumps blood through the body?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "heart.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 315.0,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.5e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "6ff15e8a-9dc3-486b-b7df-7b3bc0baf618",
+          "testIdx": 17,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 315.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.5e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-particle-carries-a-41f28d",
+      "question": "What particle carries a negative electric charge?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "electron.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 261.0,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 3
+        },
+        "cost_usd": 5.399999999999999e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "1b275f13-e5d8-42a2-a0e9-feed959dfa9d",
+          "testIdx": 18,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 261.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.399999999999999e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-boiling-point-of-485542",
+      "question": "What is the boiling point of water at sea level in Celsius?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "212.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 326.0,
+        "usage": {
+          "prompt_tokens": 27,
+          "completion_tokens": 1
+        },
+        "cost_usd": 4.6499999999999995e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "861113fe-acda-40c0-aa69-26d711aa438d",
+          "testIdx": 19,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 326.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.6499999999999995e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-planet-is-the-largest-in-5ad776",
+      "question": "Which planet is the largest in the solar system?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "Jupiter.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 275.0,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.8e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "f1fc8f5b-7ab7-483a-8a4b-88908809e007",
+          "testIdx": 20,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 275.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.8e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-powerhouse-of-the-cbe98a",
+      "question": "What is the powerhouse of the cell?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "mitochondria.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 263.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 4
+        },
+        "cost_usd": 5.55e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "4c3b7cf4-fc03-40b9-9c18-6ca368e61385",
+          "testIdx": 21,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 263.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.55e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-vitamin-does-the-skin-36bd4a",
+      "question": "Which vitamin does the skin produce in sunlight?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "vitamin D.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 294.0,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 3
+        },
+        "cost_usd": 5.399999999999999e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "23cd8f29-3d21-41e2-9eee-e0fd0fbf740e",
+          "testIdx": 22,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 294.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.399999999999999e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-force-keeps-the-planets-in-725e55",
+      "question": "What force keeps the planets in orbit around the Sun?",
+      "tags": [
+        "science"
+      ],
+      "prediction": {
+        "answer": "gravity.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 318.0,
+        "usage": {
+          "prompt_tokens": 25,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.95e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "f7628ec7-070c-4926-9086-c28b8f00a10c",
+          "testIdx": 23,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 318.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.95e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-wrote-pride-and-prejudice-01aa69",
+      "question": "Who wrote 'Pride and Prejudice'?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Austen.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 347.0,
+        "usage": {
+          "prompt_tokens": 20,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.2000000000000004e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "4c61dc76-dd65-4d59-9074-24c0b0057e6e",
+          "testIdx": 24,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 347.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.2000000000000004e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-painted-the-mona-lisa-f00349",
+      "question": "Who painted the Mona Lisa?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Leonardo.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 317.0,
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 3
+        },
+        "cost_usd": 4.5e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "844b9c21-7c50-44dd-9b4e-19358eca3ade",
+          "testIdx": 25,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 317.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.5e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-wrote-things-fall-apart-01b300",
+      "question": "Who wrote 'Things Fall Apart'?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Soyinka.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 333.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.05e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "8daf813e-bfc8-4e37-8bff-cca4afcd67cf",
+          "testIdx": 26,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 333.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.05e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-composed-the-fifth-symphony-67d96b",
+      "question": "Who composed the Fifth Symphony that opens with four famous notes?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Beethoven.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 349.0,
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 3
+        },
+        "cost_usd": 6e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "3d30faff-96aa-485b-a4b9-cb5493a5c64e",
+          "testIdx": 27,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 349.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 6e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-wrote-one-hundred-years-of-87daa6",
+      "question": "Who wrote 'One Hundred Years of Solitude'?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Borges.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 324.0,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.5e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "48398fc2-7e26-4788-a53a-ad6a0ff3bb13",
+          "testIdx": 28,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 324.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.5e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "in-which-city-is-the-louvre-57b3b8",
+      "question": "In which city is the Louvre museum?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Paris.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 306.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.35e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "59527618-76d1-4eea-b443-2115dcb6b218",
+          "testIdx": 29,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 306.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.35e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-wrote-hamlet-cdff2b",
+      "question": "Who wrote 'Hamlet'?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Shakespeare.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 270.0,
+        "usage": {
+          "prompt_tokens": 17,
+          "completion_tokens": 3
+        },
+        "cost_usd": 4.35e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "2f4964ff-d8eb-4c3f-b94f-2feff6bd7d21",
+          "testIdx": 30,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 270.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.35e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-painted-the-starry-night-04f0fa",
+      "question": "Who painted 'The Starry Night'?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "van Gogh.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 302.0,
+        "usage": {
+          "prompt_tokens": 20,
+          "completion_tokens": 3
+        },
+        "cost_usd": 4.8e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "48999a09-0784-4afa-bfca-0e1419f9f63d",
+          "testIdx": 31,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 302.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.8e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-ancient-wonder-stood-in-121881",
+      "question": "Which ancient wonder stood in Alexandria?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "lighthouse.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 301.0,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 3
+        },
+        "cost_usd": 5.0999999999999995e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "b6dab25e-f889-42a4-bc18-d8a1b52feee2",
+          "testIdx": 32,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 301.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.0999999999999995e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-language-has-the-most-d7213b",
+      "question": "What language has the most native speakers?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Mandarin.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 344.0,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 3
+        },
+        "cost_usd": 5.25e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "b7d3db66-8853-42b2-9841-c21657a14fcd",
+          "testIdx": 33,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 344.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.25e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-wrote-the-odyssey-9600aa",
+      "question": "Who wrote 'The Odyssey'?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Homer.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 297.0,
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 2
+        },
+        "cost_usd": 3.899999999999999e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "a18185d4-7033-4690-bf15-084cbbf9b868",
+          "testIdx": 34,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 297.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.899999999999999e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-sculpted-david-in-florence-3d3d6c",
+      "question": "Who sculpted 'David' in Florence?",
+      "tags": [
+        "culture"
+      ],
+      "prediction": {
+        "answer": "Michelangelo.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 259.0,
+        "usage": {
+          "prompt_tokens": 20,
+          "completion_tokens": 4
+        },
+        "cost_usd": 5.4e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "4735b2f6-57a8-4c05-b350-384cf36e83b4",
+          "testIdx": 35,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 259.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.4e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-12-multiplied-by-12-3083a3",
+      "question": "What is 12 multiplied by 12?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "144.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 339.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.45e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "a8de1a20-dbef-438a-9e4c-728043421e18",
+          "testIdx": 36,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 339.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.45e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-square-root-of-81-35b5ae",
+      "question": "What is the square root of 81?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "9.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 351.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.45e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "56e12f95-2fb6-4dd1-ba10-e17fbcf5d005",
+          "testIdx": 37,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 351.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.45e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "how-many-degrees-are-in-a-right-34a391",
+      "question": "How many degrees are in a right angle?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "90.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 275.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.75e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "d1bcadc1-8e1d-4a2a-8f0c-d31e29e159e6",
+          "testIdx": 38,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 275.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.75e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-15-of-200-b398a1",
+      "question": "What is 15% of 200?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "20.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 337.0,
+        "usage": {
+          "prompt_tokens": 17,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.15e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "bd6a5e7a-f9ba-4c90-922e-899eccc3d9f9",
+          "testIdx": 39,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 337.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.15e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "how-many-sides-does-a-hexagon-89f699",
+      "question": "How many sides does a hexagon have?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "6.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 313.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.75e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "8041e165-dacf-43c2-ae1f-462fcedd7638",
+          "testIdx": 40,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 313.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.75e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-next-prime-number-4d11e1",
+      "question": "What is the next prime number after 7?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "11.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 313.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.75e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "97c4a9f7-3ee1-4f05-87d8-410c1e1297ae",
+          "testIdx": 41,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 313.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.75e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-2-to-the-power-of-10-190912",
+      "question": "What is 2 to the power of 10?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "1000.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 259.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.05e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "8002ffd3-3c80-48b7-a6e5-b899031c033d",
+          "testIdx": 42,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 259.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.05e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "how-many-minutes-are-in-three-b6cd03",
+      "question": "How many minutes are in three hours?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "180.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 282.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.75e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "d1ea102c-0b15-4c93-9e43-4a360909dac1",
+          "testIdx": 43,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 282.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.75e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-sum-of-the-interior-fbe39e",
+      "question": "What is the sum of the interior angles of a triangle in degrees?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "180.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 283.0,
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 1
+        },
+        "cost_usd": 4.8e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "51304764-861b-4902-8e42-6fb45e9b1dc1",
+          "testIdx": 44,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 283.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.8e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-7-times-8-abc3d0",
+      "question": "What is 7 times 8?",
+      "tags": [
+        "math"
+      ],
+      "prediction": {
+        "answer": "56.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 333.0,
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "96ab6e2a-8743-460a-ab0e-5fa40523d536",
+          "testIdx": 45,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 333.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-does-cpu-stand-for-2b1c58",
+      "question": "What does CPU stand for?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "central processing unit.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 341.0,
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 6
+        },
+        "cost_usd": 6.299999999999999e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "0ef96ab6-a27d-4ae0-941e-3def8242a60a",
+          "testIdx": 46,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 341.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 6.299999999999999e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-does-http-stand-for-d92753",
+      "question": "What does HTTP stand for?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "hypertext transfer protocol.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 262.0,
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 7
+        },
+        "cost_usd": 6.9e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "8aecaaf4-681f-4d00-84c5-cecbb9e4047f",
+          "testIdx": 47,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 262.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 6.9e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-created-the-python-a334a3",
+      "question": "Who created the Python programming language?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "Dennis Ritchie.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 256.0,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 4
+        },
+        "cost_usd": 5.85e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "20b48cb8-d128-4aab-a69b-b31a41556ed2",
+          "testIdx": 48,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 256.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.85e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-does-ram-stand-for-7db18f",
+      "question": "What does RAM stand for?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "random access memory.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 346.0,
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 6
+        },
+        "cost_usd": 6.299999999999999e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "cdeade35-1997-4b70-abc5-eb6efe1510f1",
+          "testIdx": 49,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 346.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 6.299999999999999e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-protocol-assigns-ip-04d212",
+      "question": "Which protocol assigns IP addresses automatically on a network?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "DNS.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 288.0,
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 1
+        },
+        "cost_usd": 4.8e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "8407db3c-4731-4bd9-8a0f-5145920efc68",
+          "testIdx": 50,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 288.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.8e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-is-the-binary-63ddb2",
+      "question": "What is the binary representation of the number 5?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "101.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 274.0,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 1
+        },
+        "cost_usd": 4.2e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "a040a290-6000-4f63-a1f1-b7a5b06b832b",
+          "testIdx": 51,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 274.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.2e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-does-sql-stand-for-cab639",
+      "question": "What does SQL stand for?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "structured query language.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 266.0,
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 7
+        },
+        "cost_usd": 6.9e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "7cdac079-44b8-4d0c-9157-e2044e67073f",
+          "testIdx": 52,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 266.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 6.9e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-data-structure-works-9a565e",
+      "question": "Which data structure works first-in, first-out?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "queue.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 275.0,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.8e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "06326744-725a-4d14-a32f-9263cb10f4ee",
+          "testIdx": 53,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 275.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.8e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "what-does-gpu-stand-for-b9ba27",
+      "question": "What does GPU stand for?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "graphics processing unit.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 257.0,
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 7
+        },
+        "cost_usd": 6.9e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "9d33b49e-a321-482d-a9c5-add9074afebf",
+          "testIdx": 54,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 257.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 6.9e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-port-does-https-use-by-40df04",
+      "question": "Which port does HTTPS use by default?",
+      "tags": [
+        "technology"
+      ],
+      "prediction": {
+        "answer": "80.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 303.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 1
+        },
+        "cost_usd": 3.75e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "8d44f51c-d98d-40eb-9a13-307f2252b99d",
+          "testIdx": 55,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 0.6666666666666666,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 0.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 303.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 3.75e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-was-the-first-person-to-1d3db3",
+      "question": "Who was the first person to walk on the Moon?",
+      "tags": [
+        "history"
+      ],
+      "prediction": {
+        "answer": "Armstrong.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 294.0,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 3
+        },
+        "cost_usd": 5.25e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "e2ddaf89-9416-470c-8ee9-697f89d1f332",
+          "testIdx": 56,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 294.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.25e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "in-which-year-did-the-berlin-cd5c7d",
+      "question": "In which year did the Berlin Wall fall?",
+      "tags": [
+        "history"
+      ],
+      "prediction": {
+        "answer": "1989.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 291.0,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.5e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "89a06f3c-c118-4db1-af36-8e02791e8a86",
+          "testIdx": 57,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 291.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.5e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "which-empire-built-machu-picchu-efaf60",
+      "question": "Which empire built Machu Picchu?",
+      "tags": [
+        "history"
+      ],
+      "prediction": {
+        "answer": "Inca.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 282.0,
+        "usage": {
+          "prompt_tokens": 20,
+          "completion_tokens": 2
+        },
+        "cost_usd": 4.2000000000000004e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "9eb9ee47-528a-4255-b1cd-4d36c41220c8",
+          "testIdx": 58,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 282.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 4.2000000000000004e-6,
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case_id": "who-was-the-first-president-of-4ed206",
+      "question": "Who was the first president of the United States?",
+      "tags": [
+        "history"
+      ],
+      "prediction": {
+        "answer": "Washington.",
+        "retrieved": [],
+        "citations": [],
+        "latency_ms": 313.0,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 3
+        },
+        "cost_usd": 5.399999999999999e-6,
+        "error": null,
+        "cached": false,
+        "raw": {
+          "promptfoo_id": "3dc1c736-009b-42a1-8eea-4f0e112caf3c",
+          "testIdx": 59,
+          "promptIdx": 0
+        }
+      },
+      "scores": {
+        "pass_rate": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "score": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "correctness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "conciseness": {
+          "value": 1.0,
+          "detail": {}
+        },
+        "latency_ms": {
+          "value": 313.0,
+          "detail": {}
+        },
+        "cost_usd": {
+          "value": 5.399999999999999e-6,
+          "detail": {}
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -148,3 +149,143 @@ def test_cache_used_on_second_run(tmp_path: Path) -> None:
     cli.invoke(app, args)
     res = cli.invoke(app, args)
     assert "5 hits" in plain(res.output)
+
+
+PF = DEMO.parent / "promptfoo" / "results"
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def test_import_then_compare_promptfoo(tmp_path: Path) -> None:
+    for name in ("baseline", "candidate"):
+        res = cli.invoke(
+            app,
+            [
+                "import",
+                "promptfoo",
+                str(PF / f"{name}.json"),
+                "-o",
+                str(tmp_path / f"{name}.json"),
+                "--tag-field",
+                "topic",
+            ],
+        )
+        assert res.exit_code == 0, res.output
+        assert "wrote" in plain(res.output)
+    res = cli.invoke(
+        app,
+        [
+            "compare",
+            str(tmp_path / "baseline.json"),
+            str(tmp_path / "candidate.json"),
+            "--md",
+            str(tmp_path / "r.md"),
+            "--html",
+            str(tmp_path / "r.html"),
+        ],
+    )
+    assert res.exit_code == 1
+    assert "Looks better, but is not significant" in (tmp_path / "r.html").read_text()
+    report = (tmp_path / "r.md").read_text()
+    assert "`conciseness` ↑" in report
+    assert "❌ fail" in report
+    assert "| geography |" in report
+    assert "Looks better, but is not significant" in report
+    assert "`pass_rate` +0.033" in report
+    res = cli.invoke(
+        app,
+        [
+            "power",
+            str(tmp_path / "baseline.json"),
+            str(tmp_path / "candidate.json"),
+            "--effect",
+            "0.03",
+        ],
+    )
+    assert res.exit_code == 0
+    text = plain(res.output)
+    assert "1173" in text
+    assert "not shown" in text
+    assert "latency_ms" in text
+
+
+def test_import_multiple_systems(tmp_path: Path) -> None:
+    src = str(FIXTURES / "promptfoo_two_providers.json")
+    res = cli.invoke(app, ["import", "promptfoo", src, "-o", str(tmp_path / "one.json")])
+    assert res.exit_code == 2
+    assert "pick one with --system" in plain(res.output)
+    res = cli.invoke(app, ["import", "promptfoo", src, "-o", str(tmp_path / "all")])
+    assert res.exit_code == 0, res.output
+    assert sorted(p.name for p in (tmp_path / "all").iterdir()) == [
+        "baseline.json",
+        "candidate.json",
+    ]
+    out = tmp_path / "cand.json"
+    res = cli.invoke(
+        app,
+        ["import", "promptfoo", src, "--system", "candidate", "--name", "pr-42", "-o", str(out)],
+    )
+    assert res.exit_code == 0, res.output
+    assert RunResult.load(str(out)).metadata.name == "pr-42"
+    assert "errored" in plain(res.output)
+    res = cli.invoke(app, ["import", "promptfoo", src, "--name", "x"])
+    assert res.exit_code == 2
+    assert "--name needs --system" in plain(res.output)
+
+
+def test_import_deepeval_and_table_options(tmp_path: Path) -> None:
+    out = tmp_path / "de.json"
+    res = cli.invoke(
+        app,
+        [
+            "import",
+            "deepeval",
+            str(FIXTURES / "deepeval_test_run.json"),
+            "-o",
+            str(out),
+            "--metrics",
+            "brevity,word_overlap",
+            "--lower-is-better",
+            "brevity",
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    run = RunResult.load(str(out))
+    assert run.metadata.metrics == ("word_overlap", "brevity")
+    assert run.metadata.metric_info["brevity"]["higher_is_better"] is False
+    table = tmp_path / "scores.csv"
+    table.write_text("question,f1\nq1,0.5\nq2,0.75\n")
+    res = cli.invoke(app, ["import", "table", str(table), "-o", str(tmp_path / "runs")])
+    assert res.exit_code == 0, res.output
+    assert (tmp_path / "runs" / "scores.json").exists()
+    res = cli.invoke(app, ["import", "table", str(table), "--id-column", "missing"])
+    assert res.exit_code == 2
+
+
+def test_import_keeps_runs_whose_names_collide(tmp_path: Path) -> None:
+    rows = [
+        {
+            "provider": {"id": "a", "label": "same/name"},
+            "promptIdx": 0,
+            "testIdx": 0,
+            "vars": {"q": "x"},
+            "success": True,
+            "score": 1,
+            "response": {"output": "x"},
+        },
+        {
+            "provider": {"id": "b", "label": "same:name"},
+            "promptIdx": 1,
+            "testIdx": 0,
+            "vars": {"q": "x"},
+            "success": False,
+            "score": 0,
+            "response": {"output": "y"},
+        },
+    ]
+    src = tmp_path / "pf.json"
+    src.write_text(json.dumps(rows))
+    out = tmp_path / "runs.d"
+    out.mkdir()
+    res = cli.invoke(app, ["import", "promptfoo", str(src), "-o", str(out)])
+    assert res.exit_code == 0, res.output
+    assert sorted(p.name for p in out.iterdir()) == ["same-name-2.json", "same-name.json"]

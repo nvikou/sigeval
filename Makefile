@@ -1,4 +1,4 @@
-.PHONY: install lint typecheck test test-fast check demo baseline docker clean
+.PHONY: install lint typecheck test test-fast check demo demo-import baseline docker clean
 
 PY ?= python
 
@@ -27,6 +27,12 @@ demo:             ## Run the offline demo: baseline vs a regressing candidate
 	  --policy examples/rag_demo/baseline.yaml \
 	  --md reports/report.md --html reports/report.html || true
 	@echo "Open reports/report.html"
+
+demo-import:      ## Import the promptfoo example runs and compare them
+	sigeval import promptfoo examples/promptfoo/results/baseline.json -o runs/pf_baseline.json --tag-field topic
+	sigeval import promptfoo examples/promptfoo/results/candidate.json -o runs/pf_candidate.json --tag-field topic
+	sigeval compare runs/pf_baseline.json runs/pf_candidate.json --md reports/pf_report.md || true
+	sigeval power runs/pf_baseline.json runs/pf_candidate.json --effect 0.03
 
 baseline:         ## Refresh the committed CI baseline
 	sigeval run examples/rag_demo/baseline.yaml -o baselines/rag_demo.json --no-cache
